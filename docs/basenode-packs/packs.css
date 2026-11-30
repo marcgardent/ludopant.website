@@ -56,6 +56,13 @@
 .facts dd { margin: 0; }
 @media (max-width: 760px) { .facts { grid-template-columns: 1fr; gap: 0; } .facts dd { margin-bottom: 8px; } }
 
+/* The pictures of a pack's modules */
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(400px, 100%), 1fr)); gap: 20px; margin: 24px 0 0; }
+.gallery figure { margin: 0; }
+.gallery figure:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.gallery img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--line); border-radius: var(--radius); background: #000; }
+.gallery figcaption { margin-top: 8px; font-size: 14px; line-height: 1.5; color: var(--muted); }
+
 /* A tutorial (its page.html in examples/tutorials/ of base-node-studio) */
 .tuto h2 .n { color: var(--muted); font-weight: 400; }
 .tuto figure { margin: 16px 0; }

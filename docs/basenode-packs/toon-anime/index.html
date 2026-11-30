@@ -43,7 +43,7 @@
 <dt>For</dt><dd>Anime and toon artists on EEVEE</dd>
 <dt>Modelled on</dt><dd>Goo Engine</dd>
 <dt>Modules</dt><dd>7</dd>
-<dt>Blender</dt><dd>5.2 and later, tested at each release</dd>
+<dt>Blender</dt><dd>5.2 and later, tested at each release; <code>cel</code> and <code>hatching3d</code> need Blender 5.3 or later, in EEVEE</dd>
 <dt>Store</dt><dd>Coming soon on Superhive</dd>
 </dl>
 <p>Cel materials lit light by light on Blender 5.3's lighting nodes, with tones, highlights and shadow colours set on each light; manga hatching and screentone that thicken where a light does not reach. Outlines in Geometry Nodes: an inverted hull of variable width and edge lines (silhouette, creases, material borders) as tapered curves, tubes or Grease Pencil. Ink lines drawn after the render from the depth, normal and index passes, without halo and before the vector blur. Anime faces shaded as a smooth ball through edited normals; smear frames, speed lines and focus lines; and a painted finish of Kuwahara watercolour and oil, paper, pigment pooling and the anime grade.</p>
@@ -60,12 +60,27 @@
 <tr><td><code>paint_finish</code></td><td>Painterly and anime finishing in the compositor: Kuwahara painting with watercolour and oil presets, colours flattened in OKLab steps that keep the edges, a procedural paper multiplied over the image, pigment pooled at the colour edges, the anime grade of lifted tinted shadows and a warm and cool split, the anime diffusion of a screened blur, and the whole chain in one graph</td></tr>
 <tr><td><code>speed_lines</code></td><td>Anime motion effects in Geometry Nodes: the smear frame that stretches a mesh back along its motion, ragged into several streaks, speed lines trailing from the back of a moving object as tapered curves or tubes, and the radial focus lines of manga with an inner clear radius, laid in a plane or in front of a camera; each animates by its phase</td></tr>
 </table>
+<div class="gallery">
+<figure><img src="../img/cel.png" alt="Tones, shadow colours and hard highlights, cut light by light, on Suzanne." loading="lazy"><figcaption><code>cel</code> Tones, shadow colours and hard highlights, cut light by light, on Suzanne.</figcaption></figure>
+<figure><img src="../img/outline3d.png" alt="Outlines as geometry, thick or thin, on the silhouettes and the sharp edges." loading="lazy"><figcaption><code>outline3d</code> Outlines as geometry, thick or thin, on the silhouettes and the sharp edges.</figcaption></figure>
+<figure><img src="../img/inklines.png" alt="Ink drawn in the compositor: over the render on the left, alone on the right." loading="lazy"><figcaption><code>inklines</code> Ink drawn in the compositor: over the render on the left, alone on the right.</figcaption></figure>
+<figure><img src="../img/hatching3d.png" alt="Hatching and screentone that follow the light." loading="lazy"><figcaption><code>hatching3d</code> Hatching and screentone that follow the light.</figcaption></figure>
+<figure><img src="../img/face-normals.png" alt="Suzanne with her own normals on the left; on the right, her face shaded as one smooth ball." loading="lazy"><figcaption><code>face_normals</code> Suzanne with her own normals on the left; on the right, her face shaded as one smooth ball.</figcaption></figure>
+<figure><img src="../img/speed-lines.png" alt="A smear frame, its trails and the focus lines around it." loading="lazy"><figcaption><code>speed_lines</code> A smear frame, its trails and the focus lines around it.</figcaption></figure>
+<figure><img src="../img/paint-finish.png" alt="One render in three bands: as it is, as a watercolour, painted as an anime background." loading="lazy"><figcaption><code>paint_finish</code> One render in three bands: as it is, as a watercolour, painted as an anime background.</figcaption></figure>
+</div>
 
 <h2>Free in Base Node, and what the pack adds</h2>
 <p>Free and open source, on <a href="https://blender.basenode.ludopant.com/">the Base Node site</a>: the language, the Blender add-on, the formatter and parsers, and the free modules of the standard library. The pack's modules build on the free modules <code>grade</code>, <code>merge</code>, <code>toon</code>. The pack adds the modules above, their showcase files and this tutorial.</p>
 <table>
 <tr><th>Capability</th><th>Blender's own nodes</th><th>With the pack</th></tr>
-
+<tr><td>Anime outlines and line art</td><td>Partial — Line Art and Solidify modifiers, Freestyle; no node</td><td>Covered — Inverted hull of variable width, edge lines as curves, tubes or Grease Pencil; silhouettes follow the mesh's edges, smoother on a fine mesh<br><span class="mods"><code>outline3d</code></span></td></tr>
+<tr><td>Anime face normals</td><td>Partial — Set Mesh Normal node; Normal Edit and Data Transfer modifiers</td><td>Covered — Ellipsoid or proxy normals through a mask, nose shadow<br><span class="mods"><code>face_normals</code></span></td></tr>
+<tr><td>Smear frames, speed lines, focus lines</td><td>No — To be built from its nodes</td><td>Covered — Animated by a phase<br><span class="mods"><code>speed_lines</code></span></td></tr>
+<tr><td>Cel shading, light by light</td><td>Partial — Lighting nodes in EEVEE since 5.3, Toon BSDF in Cycles; no ready tones per light</td><td>Covered — EEVEE, Blender 5.3: tones, shadow colour, highlight and rim set on each light<br><span class="mods"><code>cel</code></span></td></tr>
+<tr><td>Hatching and screentone driven by light</td><td>Partial — Lighting nodes in EEVEE since 5.3, no hatching</td><td>Covered — EEVEE, Blender 5.3: lines or dots, an angle per light; where lights overlap they add up<br><span class="mods"><code>hatching3d</code></span></td></tr>
+<tr><td>Ink lines from the render passes</td><td>Partial — Edge filters on one image; Freestyle at render</td><td>Covered — Depth, crease and index edges, inked before the vector blur; a floor seen at a grazing angle can take lines<br><span class="mods"><code>inklines</code></span></td></tr>
+<tr><td>Painterly and anime finish</td><td>Partial — Kuwahara node, Split Toning and Bloom assets</td><td>Covered — Watercolour, oil, flat colours, paper, pooled pigment, anime grade and diffusion, in one chain<br><span class="mods"><code>paint_finish</code></span></td></tr>
 </table>
 
 <h2>Tutorial</h2>
