@@ -56,9 +56,9 @@
 <h1>Base Node</h1>
 <ul class="tabs">
   <li><a href="index.html" aria-current="page">Overview</a></li>
-  <li><a href="https://basenode.ludopant.com/reference/">Language reference</a></li>
-  <li><a href="https://basenode.ludopant.com/tutorials/">Tutorials</a></li>
-  <li><a href="https://github.com/marcgardent/base-node-language">Source</a></li>
+  <li><a href="https://blender.basenode.ludopant.com/reference/">Language reference</a></li>
+  <li><a href="https://blender.basenode.ludopant.com/tutorials/">Tutorials</a></li>
+  <li><a href="https://github.com/marcgardent/base-node-for-blender">Source</a></li>
 </ul>
 <p class="cover"><img src="img/cover.webp" alt="Base Node: .bn text on the left, the same tree as Blender nodes on the right, Alt+Z between them; Built-in IDE, Checks by Profiles, Ready for Shader, Geometry and Compositor nodes" width="1920" height="1080"></p>
 
@@ -66,7 +66,7 @@
 
 <p><strong>Base Node</strong> writes Geometry Nodes, Shader and Compositor node trees as text, and builds the text back into nodes. A tree becomes a <code>.bn</code> file of small functions. You can edit nodes as code, review them in diffs and share them as plain text.</p>
 
-<p>The add-on is free, under the GPL 3.0 or later. Blender 5.2 LTS and later, tested on 5.2 LTS and 5.3.</p>
+<p>The add-on is free, under the GPL 3.0 or later. Blender 4.5 LTS and later, tested on 4.5 LTS, 5.2 LTS and 5.3.</p>
 
 <figure>
 <video autoplay loop muted playsinline poster="img/chrono-hud.webp" width="960" height="640"><source src="img/chrono-hud.mp4" type="video/mp4"></video>
@@ -98,10 +98,10 @@
   <li><strong>Format</strong> rewrites a text in the canonical layout and keeps its comments.</li>
 </ul>
 
-<h3>A standard library of eleven modules</h3>
+<h3>A standard library of twelve modules</h3>
 <p><code>use math</code> reuses the graphs of another <code>.bn</code> file as node groups. A <code>use</code> looks in the texts of the .blend, next to the imported file, in a <em>Module Folder</em> you choose, then in the bundled library.</p>
 <table>
-  <tr><th>Geometry and shading</th><td><code>math</code> (shaping curves, waves, vectors, noise), <code>sdf2d</code> (2D signed distance fields), <code>curves2d</code> (resampling, curvature, path operations), <code>patterns2d</code> (tilings, grids, radial arrays), <code>planar2d</code> (planar maps: intersections, faces, region boundaries), <code>fillet2d</code> (fillets, chamfers and bevels of 2D corners)</td></tr>
+  <tr><th>Geometry and shading</th><td><code>math</code> (shaping curves, waves, vectors, noise), <code>sdf2d</code> (2D signed distance fields), <code>curves2d</code> (resampling, curvature, path operations), <code>patterns2d</code> (tilings, grids, radial arrays), <code>planar2d</code> (planar maps: intersections, faces, region boundaries), <code>fillet2d</code> (fillets, chamfers and bevels of 2D corners), <code>toon</code> (EEVEE toon shading light by light, Blender 5.3)</td></tr>
   <tr><th>Compositor</th><td><code>mask2d</code> (masks from signed distance fields), <code>merge</code> (over, under, in, out, atop, screen, multiply), <code>grade</code> (grade, color correct, saturation, hue shift, soft clip, log to lin), <code>stmap</code> (STMap remapping), <code>qc</code> (test patterns and image checks: false color, clipping, NaN, zebra, difference)</td></tr>
 </table>
 <div class="grid">
@@ -140,9 +140,9 @@
 
 <h2>Get it</h2>
 <ul>
-  <li>In Blender: <em>Edit › Preferences › Get Extensions › Repositories › + › Add Remote Repository</em>, paste <code>https://basenode.ludopant.com/extensions/index.json</code>, then install Base Node. A listing on Blender Extensions is on its way.</li>
-  <li>Free, under the GPL 3.0 or later. Source and issues: <a href="https://github.com/marcgardent/base-node-language">github.com/marcgardent/base-node-language</a>.</li>
-  <li>Language reference, tutorials and examples: <a href="https://basenode.ludopant.com/">basenode.ludopant.com</a>.</li>
+  <li>In Blender: <em>Edit › Preferences › Get Extensions › Repositories › + › Add Remote Repository</em>, paste <code>https://blender.basenode.ludopant.com/extensions/index.json</code>, then install Base Node. A listing on Blender Extensions is on its way.</li>
+  <li>Free, under the GPL 3.0 or later. Source and issues: <a href="https://github.com/marcgardent/base-node-for-blender">github.com/marcgardent/base-node-for-blender</a>.</li>
+  <li>Reference, tutorials and examples: <a href="https://blender.basenode.ludopant.com/">blender.basenode.ludopant.com</a>. The language: <a href="https://basenode.ludopant.com/">basenode.ludopant.com</a>.</li>
   <li>More libraries written in <code>.bn</code>: <a href="../basenode-packs/">BaseNode Packs</a>.</li>
 </ul>
 
