@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tutorials — BaseNode Packs — Ludopant</title>
+<meta name="description" content="16 step-by-step tutorials of the Base Node packs for Blender, filtered by the modules they use.">
+<link rel="canonical" href="https://ludopant.com/basenode-packs/tutorials/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ludopant">
+<meta property="og:title" content="Tutorials — BaseNode Packs — Ludopant">
+<meta property="og:description" content="16 step-by-step tutorials of the Base Node packs for Blender, filtered by the modules they use.">
+<meta property="og:url" content="https://ludopant.com/basenode-packs/tutorials/">
+<meta property="og:image" content="https://ludopant.com/basenode-packs/tutorials/img/game-level-step7.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../logo/ludopant.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../packs.css">
+</head>
+<body>
+<!-- Written by studio/ludopant.py of base-node-studio from its packs, stdlib and tutorials: edit those, not this file. -->
+
+<header class="top">
+  <div class="wrap">
+    <a href="../../" aria-label="Ludopant, home"><img class="logo" src="../../logo/ludopant.svg" alt="Ludopant"></a>
+    <nav>
+      <a href="../../#products">Products</a>
+      <a href="../../#studio">Studio</a>
+      <a href="../../#contact">Contact</a>
+      <a class="lang" href="../../fr/" hreflang="fr" lang="fr">FR</a>
+    </nav>
+  </div>
+</header>
+
+<main class="doc packs">
+<div class="wrap">
+<p class="crumb"><a href="../../#products">Products</a> › <a href="../">BaseNode Packs</a> › Tutorials</p>
+<h1>Tutorials</h1>
+<p class="lead">16 tutorials build a scene with the packs, one step at a time. Choose a module to keep the tutorials that use it.</p>
+<div class="chips" role="group" aria-label="Filter by module">
+<button type="button" data-module="" aria-pressed="true">All</button>
+<button type="button" data-module="biomes" aria-pressed="false">biomes</button>
+<button type="button" data-module="cel" aria-pressed="false">cel</button>
+<button type="button" data-module="cloners" aria-pressed="false">cloners</button>
+<button type="button" data-module="deform2d" aria-pressed="false">deform2d</button>
+<button type="button" data-module="echoes" aria-pressed="false">echoes</button>
+<button type="button" data-module="effectors" aria-pressed="false">effectors</button>
+<button type="button" data-module="falloffs" aria-pressed="false">falloffs</button>
+<button type="button" data-module="flowmaps" aria-pressed="false">flowmaps</button>
+<button type="button" data-module="fracture" aria-pressed="false">fracture</button>
+<button type="button" data-module="game_export" aria-pressed="false">game_export</button>
+<button type="button" data-module="generators" aria-pressed="false">generators</button>
+<button type="button" data-module="grain" aria-pressed="false">grain</button>
+<button type="button" data-module="hachures2d" aria-pressed="false">hachures2d</button>
+<button type="button" data-module="hatching3d" aria-pressed="false">hatching3d</button>
+<button type="button" data-module="ink2d" aria-pressed="false">ink2d</button>
+<button type="button" data-module="inklines" aria-pressed="false">inklines</button>
+<button type="button" data-module="light" aria-pressed="false">light</button>
+<button type="button" data-module="lsystem" aria-pressed="false">lsystem</button>
+<button type="button" data-module="material_layers" aria-pressed="false">material_layers</button>
+<button type="button" data-module="mesh_effects" aria-pressed="false">mesh_effects</button>
+<button type="button" data-module="mesh_maps" aria-pressed="false">mesh_maps</button>
+<button type="button" data-module="modeling" aria-pressed="false">modeling</button>
+<button type="button" data-module="outline3d" aria-pressed="false">outline3d</button>
+<button type="button" data-module="paint_finish" aria-pressed="false">paint_finish</button>
+<button type="button" data-module="particles2d" aria-pressed="false">particles2d</button>
+<button type="button" data-module="passes" aria-pressed="false">passes</button>
+<button type="button" data-module="poly_bevel" aria-pressed="false">poly_bevel</button>
+<button type="button" data-module="poly_extrude" aria-pressed="false">poly_extrude</button>
+<button type="button" data-module="projections" aria-pressed="false">projections</button>
+<button type="button" data-module="roads" aria-pressed="false">roads</button>
+<button type="button" data-module="scatter" aria-pressed="false">scatter</button>
+<button type="button" data-module="shagreen" aria-pressed="false">shagreen</button>
+<button type="button" data-module="speed_lines" aria-pressed="false">speed_lines</button>
+<button type="button" data-module="stylize" aria-pressed="false">stylize</button>
+<button type="button" data-module="terrain" aria-pressed="false">terrain</button>
+<button type="button" data-module="text_animate" aria-pressed="false">text_animate</button>
+<button type="button" data-module="texture_atoms" aria-pressed="false">texture_atoms</button>
+<button type="button" data-module="texture_filters" aria-pressed="false">texture_filters</button>
+<button type="button" data-module="transitions" aria-pressed="false">transitions</button>
+<button type="button" data-module="trim_sheets" aria-pressed="false">trim_sheets</button>
+</div>
+<div class="tuto-list">
+<a class="tuto-card" href="../tutorials/game-level.html" data-modules="flowmaps game_export roads trim_sheets">
+  <img src="../tutorials/img/game-level-step7.png" alt="" loading="lazy">
+  <span class="body"><strong>A game level</strong><span>Build a small game level in Blender with the Game Art Tools pack: a banked road laid on rolling ground, houses mapped to a trim sheet, a stream on a flowmap, then lightmap UVs, baked vertex colors and LOD for the engine, in .bn.</span><span class="uses"><span class="tag">flowmaps</span> <span class="tag">game_export</span> <span class="tag">roads</span> <span class="tag">trim_sheets</span></span><span class="count">7 steps</span></span>
+</a>
+<a class="tuto-card" href="../tutorials/title-sequence.html" data-modules="echoes particles2d text_animate">
+  <img src="../tutorials/img/title-sequence-step7.webp" alt="" loading="lazy">
+  <span class="body"><strong>A title sequence</strong><span>An After Effects style title sequence in Blender's Geometry Nodes, with the Motion Design 2D pack: letters revealed and animated about their centre, a tagline typed on, sparks off the letters, a comet with its echoes and its trail, in .bn.</span><span class="uses"><span class="tag">echoes</span> <span class="tag">particles2d</span> <span class="tag">text_animate</span></span><span class="count">7 steps</span></span>
+</a>
+<a class="tuto-card" href="../tutorials/anime-portrait.html" data-modules="cel">
+  <img src="../tutorials/img/anime-portrait-step5.png" alt="" loading="lazy">
+  <span class="body"><strong>Anime portrait</strong><span>Anime cel shading in Blender 5.3 and EEVEE, written in .bn with the Toon &amp; Anime pack: tones cut per light, a style per material, a shadow each light tints, a hard highlight in the eyes and a rim light.</span><span class="uses"><span class="tag">cel</span></span><span class="count">3 steps</span></span>
+</a>
+<a class="tuto-card" href="../tutorials/engraved-map.html" data-modules="curves2d deform2d hachures2d ink2d sdf2d">
+  <img src="../tutorials/img/engraved-map-step7.png" alt="" loading="lazy">
+  <span class="body"><strong>Engraved map</strong><span>Draw an old engraved relief map of a small valley in Blender, step by step: contour lines, Lehmann hachures, cross-hatching, a guilloché border and living ink, as Grease Pencil strokes, in .bn.</span><span class="uses"><span class="tag">curves2d</span> <span class="tag">deform2d</span> <span class="tag">hachures2d</span> <span class="tag">ink2d</span> <span class="tag">sdf2d</span></span><span class="count">7 steps</span></span>
+</a>
+<a class="tuto-card" href="../tutorials/forest-edge.html" data-modules="biomes scatter">
+  <img src="../tutorials/img/forest-edge-close.png" alt="" loading="lazy">
+  <span class="body"><strong>Forest edge</strong><span>Scatter a forest edge on a hillside in Blender with the Scatter &amp; Biomes pack: Poisson-disk points, slope, altitude and path rules, glades of noise, varied instances, biome layers that keep off one another, level of detail and view-frustum culling, in .bn.</span><span class="uses"><span class="tag">biomes</span> <span class="tag">scatter</span></span><span class="count">7 steps</span></span>
+</a>
+<a class="tuto-card" href="../tutorials/galuchat-strap.html" data-modules="shagreen">
+  <img src="../tutorials/img/galuchat-strap-step5.png" alt="" loading="lazy">
+  <span class="body"><strong>Galuchat strap</strong><span>Shagreen, the stingray leather of galuchat, on a watch strap in Blender 5.3 and Cycles, written in .bn with the Smart Materials pack: pearls on a weighted Voronoi, large and small, sanded white, lacquered and pearly.</span><span class="uses"><span class="tag">shagreen</span></span><span class="count">5 steps</span></span>
+</a>
+<a class="tuto-card" href="../tutorials/ink-kick.html" data-modules="hatching3d inklines outline3d paint_finish speed_lines toon">
+  <img src="../tutorials/img/ink-kick.webp" alt="" loading="lazy">
+  <span class="body"><strong>Ink kick</strong><span>A high kick drawn in ink, in Blender 5.3 and EEVEE, written in .bn with the Toon &amp; Anime pack: hatching that sticks to an animated character, redrawn by hand, a trail, focus lines, an impact frame, in colour and in black and white.</span><span class="uses"><span class="tag">hatching3d</span> <span class="tag">inklines</span> <span class="tag">outline3d</span> <span class="tag">paint_finish</span> <span class="tag">speed_lines</span> <span class="tag">toon</span></span><span class="count">7 steps</span></span>
+</a>
+<a class="tuto-card" href="../tutorials/rover-hull.html" data-modules="material_layers projections">
+  <img src="../tutorials/img/rover-hull-step7.png" alt="" loading="lazy">
+  <span class="body"><strong>Rover hull</strong><span>Paint a rover's hull in Blender with layered materials and no UVs: painted metal, bare metal on the edges, dust stacked by height, grime by blend modes per channel, triplanar textures and normal maps, a detail layer, with the Material Layers pack, in .bn.</span><span class="uses"><span class="tag">material_layers</span> <span class="tag">projections</span></span><span class="count">7 steps</span></span>
+</a>
+<a class="tuto-card" href="../tutorials/smart-crate.html" data-modules="generators mesh_effects mesh_maps">
+  <img src="../tutorials/img/smart-crate-step5.png" alt="" loading="lazy">
+  <span class="body"><strong>Smart crate</strong><span>Weather a steel crate in Blender by assembling Base Node's smart materials: mesh maps, generators and mesh effects, one line or one layer at a time, in .bn.</span><span class="uses"><span class="tag">generators</span> <span class="tag">mesh_effects</span> <span class="tag">mesh_maps</span></span><span class="count">5 steps</span></span>
+</a>
+<a class="tuto-card" href="https://blender.basenode.ludopant.com/tutorials/stylized-rock.html" data-modules="generators math mesh_effects mesh_maps">
+  <img src="../tutorials/img/stylized-rock-step6.png" alt="" loading="lazy">
+  <span class="body"><strong>Stylized rock</strong><span>A stylized rock generator in Blender Geometry Nodes, written in .bn: flat facets, clay, cracks, pits and bright edges from the Smart Materials pack, then a mini planet of rocks, a seed each.</span><span class="uses"><span class="tag">generators</span> <span class="tag">math</span> <span class="tag">mesh_effects</span> <span class="tag">mesh_maps</span></span><span class="count">6 steps</span></span>
+</a>
+<a class="tuto-card" href="../tutorials/clone-wall.html" data-modules="cloners effectors falloffs">
+  <img src="../tutorials/img/clone-wall-step8.webp" alt="" loading="lazy">
+  <span class="body"><strong>The clone wall</strong><span>Build a Cinema 4D style MoGraph wall in Blender Geometry Nodes with the Motion Graphics pack: a grid cloner, random and noise effectors, falloffs that sweep across, springs, and colour by the effect's weight, in .bn.</span><span class="uses"><span class="tag">cloners</span> <span class="tag">effectors</span> <span class="tag">falloffs</span></span><span class="count">8 steps</span></span>
+</a>
+<a class="tuto-card" href="../tutorials/final-shot.html" data-modules="grade grain light mask2d merge passes">
+  <img src="../tutorials/img/final-shot-hero.png" alt="" loading="lazy">
+  <span class="body"><strong>The final shot</strong><span>Finish a Cycles render in Blender's compositor, Nuke style: the beauty rebuilt from its passes, a light added, depth haze, glow, light wrap, film grain and a grade, one step at a time in .bn.</span><span class="uses"><span class="tag">grade</span> <span class="tag">grain</span> <span class="tag">light</span> <span class="tag">mask2d</span> <span class="tag">merge</span> <span class="tag">passes</span></span><span class="count">7 steps</span></span>
+</a>
+<a class="tuto-card" href="../tutorials/promo-cut.html" data-modules="grade mask2d merge stylize transitions">
+  <img src="../tutorials/img/promo-cut-step8.webp" alt="" loading="lazy">
+  <span class="body"><strong>The promo cut</strong><span>Cut three renders into a looping promo in Blender's compositor: wipes, dissolves and a push on the timeline, then a print look, a video tape, glitches, a neon title and a lens, one step at a time in .bn.</span><span class="uses"><span class="tag">grade</span> <span class="tag">mask2d</span> <span class="tag">merge</span> <span class="tag">stylize</span> <span class="tag">transitions</span></span><span class="count">8 steps</span></span>
+</a>
+<a class="tuto-card" href="../tutorials/refuge.html" data-modules="modeling poly_bevel poly_extrude">
+  <img src="../tutorials/img/refuge-side.png" alt="" loading="lazy">
+  <span class="body"><strong>The refuge</strong><span>Model a small hard-surface mountain refuge in Blender from a box, with the Modeling Tools pack: bevels, insets, extrusions, a boolean and panel lines, each tool selecting what the one before stored, in .bn.</span><span class="uses"><span class="tag">modeling</span> <span class="tag">poly_bevel</span> <span class="tag">poly_extrude</span></span><span class="count">7 steps</span></span>
+</a>
+<a class="tuto-card" href="../tutorials/valley.html" data-modules="fracture lsystem terrain">
+  <img src="../tutorials/img/valley-step8.png" alt="" loading="lazy">
+  <span class="body"><strong>The valley</strong><span>Build an eroded valley in Blender, step by step, with the Procedural Toolkit: layered noise, terraces, thermal and hydraulic erosion, rock fractured at the foot of the cliffs, L-system trees, in .bn.</span><span class="uses"><span class="tag">fracture</span> <span class="tag">lsystem</span> <span class="tag">terrain</span></span><span class="count">8 steps</span></span>
+</a>
+<a class="tuto-card" href="../tutorials/tileable-stone.html" data-modules="texture_atoms texture_filters">
+  <img src="../tutorials/img/tileable-stone-step7.png" alt="" loading="lazy">
+  <span class="body"><strong>Tileable stone</strong><span>Make a tileable stone floor the Substance Designer way, in Blender's compositor: atoms that tile, a seeded tile sampler, warp and slope blur, edges and levels, normal, curvature and occlusion maps, then the maps on a floor, one step at a time in .bn.</span><span class="uses"><span class="tag">texture_atoms</span> <span class="tag">texture_filters</span></span><span class="count">7 steps</span></span>
+</a>
+</div>
+<script>
+(function () {
+  var chips = document.querySelectorAll(".chips button");
+  function keep(m) {
+    chips.forEach(function (o) { o.setAttribute("aria-pressed", o.dataset.module === m ? "true" : "false"); });
+    document.querySelectorAll(".tuto-card[data-modules]").forEach(function (c) {
+      c.hidden = m !== "" && c.dataset.modules.split(" ").indexOf(m) < 0;
+    });
+  }
+  chips.forEach(function (b) { b.addEventListener("click", function () { keep(b.dataset.module); }); });
+})();
+</script>
+</div>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <span>© 2026 Ludopant Creative Studio</span>
+    <span><a href="../../legal-notice.html">Legal notice</a> · <a href="https://github.com/marcgardent">GitHub</a></span>
+    <p class="tm">Blender is a trademark of the Blender Foundation. The other products named on this page are trademarks of their owners, named here for comparison only; Ludopant is not affiliated with them.</p>
+  </div>
+</footer>
+
+</body>
+</html>

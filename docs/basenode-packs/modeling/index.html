@@ -52,19 +52,19 @@
 <p>A module is a <code>.bn</code> file of node groups. Once the pack is installed, a graph calls it with <code>use</code>, and Blender builds its groups.</p>
 <table>
 <tr><th>Module</th><th>What it gives</th></tr>
-<tr><td><code>modeling</code></td><td>Modelling helpers that keep their groups: a surface given thickness with its outer, inner and rim faces marked (solid_outer, solid_inner, solid_rim), a boolean of a mesh and a cutter that marks the faces the cutter made (bool_cut) and the seam where they meet the mesh (bool_seam), and grooved panel lines along a set of edges (panel_groove)</td></tr>
-<tr><td><code>poly_bevel</code></td><td>Bevels Geometry Nodes has no node for: every edge between two faces chamfered or rounded, an open mesh kept open, its segments laid on a profile from flat to square, each face inset, a strip an edge and a patch a corner (bevel_face, bevel_edge, bevel_corner); corners cut off the selected points of a mesh (chamfer_corner); the holes of a mesh filled, an n-gon or a fan of triangles a hole (fill_face)</td></tr>
-<tr><td><code>poly_extrude</code></td><td>Extrusions as a modelling package makes them: faces inset by a distance (exact on planar faces), pushed out along their normals in divisions, each step turned and tapered about the middle of its front, one by one or as regions, their distance random a face for a seed; edges pushed out along a vector; poly_front (faces), poly_front_edge (edges) and poly_side mark what they made, poly_layer the row of each side, the marks of earlier tools kept</td></tr>
+<tr id="modeling"><td><code>modeling</code></td><td>Modelling helpers that keep their groups: a surface given thickness with its outer, inner and rim faces marked (solid_outer, solid_inner, solid_rim), a boolean of a mesh and a cutter that marks the faces the cutter made (bool_cut) and the seam where they meet the mesh (bool_seam), and grooved panel lines along a set of edges (panel_groove)<br><span class="mods">Used in <a href="../tutorials/refuge.html">The refuge</a> (<code>boolean cut</code>, <code>panel lines</code>)</span></td></tr>
+<tr id="poly_bevel"><td><code>poly_bevel</code></td><td>Bevels Geometry Nodes has no node for: every edge between two faces chamfered or rounded, an open mesh kept open, its segments laid on a profile from flat to square, each face inset, a strip an edge and a patch a corner (bevel_face, bevel_edge, bevel_corner); corners cut off the selected points of a mesh (chamfer_corner); the holes of a mesh filled, an n-gon or a fan of triangles a hole (fill_face)<br><span class="mods">Used in <a href="../tutorials/refuge.html">The refuge</a> (<code>poly bevel</code>, <code>chamfer corners</code>)</span></td></tr>
+<tr id="poly_extrude"><td><code>poly_extrude</code></td><td>Extrusions as a modelling package makes them: faces inset by a distance (exact on planar faces), pushed out along their normals in divisions, each step turned and tapered about the middle of its front, one by one or as regions, their distance random a face for a seed; edges pushed out along a vector; poly_front (faces), poly_front_edge (edges) and poly_side mark what they made, poly_layer the row of each side, the marks of earlier tools kept<br><span class="mods">Used in <a href="../tutorials/refuge.html">The refuge</a> (<code>poly extrude</code>)</span></td></tr>
 </table>
 
 <h2>Free in Base Node, and what the pack adds</h2>
-<p>Free and open source, on <a href="https://blender.basenode.ludopant.com/">the Base Node site</a>: the language, the Blender add-on, the formatter and parsers, and the free modules of the standard library. The pack adds the modules above, their showcase files and this tutorial.</p>
+<p>Free and open source, on <a href="https://blender.basenode.ludopant.com/">the Base Node site</a>: the language, the Blender add-on, the formatter and parsers, and the free modules of the standard library. The pack adds the modules above, their showcase files and its tutorials.</p>
 <table>
 <tr><th>Capability</th><th>Blender's own nodes</th><th>With the pack</th></tr>
 <tr><td>Advanced modelling (PolyBevel, PolyExtrude)</td><td>Partial — Mesh Bevel node since 5.2</td><td>Covered — Insets and extrusions by region, bevels on a circular profile, panel lines; every result stored as an attribute<br><span class="mods"><code>poly_extrude</code> <code>poly_bevel</code> <code>modeling</code></span></td></tr>
 </table>
 
-<h2>Tutorial</h2>
+<h2 id="tutorials">Tutorial</h2>
 <a class="tuto-card" href="../tutorials/refuge.html">
   <img src="../tutorials/img/refuge-side.png" alt="" loading="lazy">
   <span class="body"><strong>The refuge</strong><span>Model a small hard-surface mountain refuge in Blender from a box, with the Modeling Tools pack: bevels, insets, extrusions, a boolean and panel lines, each tool selecting what the one before stored, in .bn.</span><span class="count">7 steps</span></span>

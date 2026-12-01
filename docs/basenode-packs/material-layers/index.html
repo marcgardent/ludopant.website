@@ -52,19 +52,19 @@
 <p>A module is a <code>.bn</code> file of node groups. Once the pack is installed, a graph calls it with <code>use</code>, and Blender builds its groups.</p>
 <table>
 <tr><th>Module</th><th>What it gives</th></tr>
-<tr><td><code>material_layers</code></td><td>Layered materials in shader nodes: a layer is a Bundle of PBR channels (base color, metallic, roughness, normal, height, emission, coat), stacked by mask, by height (the higher wins, with a contrast) or by blend modes per channel (multiply, screen, overlay), a detail layer, normals combined by reoriented or whiteout normal mapping, and a Principled BSDF of the result</td></tr>
-<tr><td><code>projections</code></td><td>Textures without UVs for layered materials: triplanar projection (sharpness, scale per axis, object or world space) and box mapping of a texture given as a Closure, triplanar normal maps blended by whiteout per axis, and the coordinates of a detail texture tiled at another scale</td></tr>
+<tr id="material_layers"><td><code>material_layers</code></td><td>Layered materials in shader nodes: a layer is a Bundle of PBR channels (base color, metallic, roughness, normal, height, emission, coat), stacked by mask, by height (the higher wins, with a contrast) or by blend modes per channel (multiply, screen, overlay), a detail layer, normals combined by reoriented or whiteout normal mapping, and a Principled BSDF of the result<br><span class="mods">Used in <a href="../tutorials/rover-hull.html">Rover hull</a> (<code>layer</code>, <code>detail layer</code>, <code>normal from map</code>, <code>layer blend</code>, <code>layer mix</code>, <code>layer height blend</code>, <code>layer detail</code>, <code>layer bsdf</code>)</span></td></tr>
+<tr id="projections"><td><code>projections</code></td><td>Textures without UVs for layered materials: triplanar projection (sharpness, scale per axis, object or world space) and box mapping of a texture given as a Closure, triplanar normal maps blended by whiteout per axis, and the coordinates of a detail texture tiled at another scale<br><span class="mods">Used in <a href="../tutorials/rover-hull.html">Rover hull</a> (<code>projection frame</code>, <code>detail coords</code>, <code>triplanar</code>, <code>triplanar normal</code>)</span></td></tr>
 </table>
 
 <h2>Free in Base Node, and what the pack adds</h2>
-<p>Free and open source, on <a href="https://blender.basenode.ludopant.com/">the Base Node site</a>: the language, the Blender add-on, the formatter and parsers, and the free modules of the standard library. The pack's modules build on the free module <code>math</code>. The pack adds the modules above, their showcase files and this tutorial.</p>
+<p>Free and open source, on <a href="https://blender.basenode.ludopant.com/">the Base Node site</a>: the language, the Blender add-on, the formatter and parsers, and the free modules of the standard library. The pack's modules build on the free module <code>math</code>. The pack adds the modules above, their showcase files and its tutorials.</p>
 <table>
 <tr><th>Capability</th><th>Blender's own nodes</th><th>With the pack</th></tr>
 <tr><td>Material layering with masks</td><td>Partial — Mix Shader</td><td>Covered — By mask, by height, per channel<br><span class="mods"><code>material_layers</code></span></td></tr>
 <tr><td>Triplanar and projections</td><td>Partial — Box projection only</td><td>Covered — Triplanar, triplanar normals<br><span class="mods"><code>projections</code></span></td></tr>
 </table>
 
-<h2>Tutorial</h2>
+<h2 id="tutorials">Tutorial</h2>
 <a class="tuto-card" href="../tutorials/rover-hull.html">
   <img src="../tutorials/img/rover-hull-step7.png" alt="" loading="lazy">
   <span class="body"><strong>Rover hull</strong><span>Paint a rover's hull in Blender with layered materials and no UVs: painted metal, bare metal on the edges, dust stacked by height, grime by blend modes per channel, triplanar textures and normal maps, a detail layer, with the Material Layers pack, in .bn.</span><span class="count">7 steps</span></span>

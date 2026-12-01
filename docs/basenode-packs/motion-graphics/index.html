@@ -52,19 +52,19 @@
 <p>A module is a <code>.bn</code> file of node groups. Once the pack is installed, a graph calls it with <code>use</code>, and Blender builds its groups.</p>
 <table>
 <tr><th>Module</th><th>What it gives</th></tr>
-<tr><td><code>cloners</code></td><td>Cloners of a motion designer's toolset: a geometry instanced along a line, on a circle, on a 2D or 3D grid, along a curve, or on the points, faces or surface of a mesh, whole or picking among its instances in turn or at random by a seed; each clone stores its index and a factor from 0 to 1</td></tr>
-<tr><td><code>effectors</code></td><td>Effectors that move, turn and scale the clones: at random by a seed, by a constant, by the clone's factor (step), by a noise in space and time, by a sine or the time, and late or springy behind where they go by a simulation over the frames; each weighed by a falloff</td></tr>
-<tr><td><code>falloffs</code></td><td>Falloffs that weigh an effector by where a clone is: in a sphere, a box, along an axis or in a sector around one, softened by a smoothstep, inverted or combined (maximum, minimum, multiply, add, subtract)</td></tr>
+<tr id="cloners"><td><code>cloners</code></td><td>Cloners of a motion designer's toolset: a geometry instanced along a line, on a circle, on a 2D or 3D grid, along a curve, or on the points, faces or surface of a mesh, whole or picking among its instances in turn or at random by a seed; each clone stores its index and a factor from 0 to 1<br><span class="mods">Used in <a href="../tutorials/clone-wall.html">The clone wall</a> (<code>grid cloner</code>)</span></td></tr>
+<tr id="effectors"><td><code>effectors</code></td><td>Effectors that move, turn and scale the clones: at random by a seed, by a constant, by the clone's factor (step), by a noise in space and time, by a sine or the time, and late or springy behind where they go by a simulation over the frames; each weighed by a falloff<br><span class="mods">Used in <a href="../tutorials/clone-wall.html">The clone wall</a> (<code>plain effector</code>, <code>random effector</code>, <code>noise effector</code>, <code>spring effector</code>)</span></td></tr>
+<tr id="falloffs"><td><code>falloffs</code></td><td>Falloffs that weigh an effector by where a clone is: in a sphere, a box, along an axis or in a sector around one, softened by a smoothstep, inverted or combined (maximum, minimum, multiply, add, subtract)<br><span class="mods">Used in <a href="../tutorials/clone-wall.html">The clone wall</a> (<code>spherical falloff</code>, <code>linear falloff</code>, <code>invert falloff</code>, <code>combine falloffs</code>)</span></td></tr>
 </table>
 
 <h2>Free in Base Node, and what the pack adds</h2>
-<p>Free and open source, on <a href="https://blender.basenode.ludopant.com/">the Base Node site</a>: the language, the Blender add-on, the formatter and parsers, and the free modules of the standard library. The pack adds the modules above, their showcase files and this tutorial.</p>
+<p>Free and open source, on <a href="https://blender.basenode.ludopant.com/">the Base Node site</a>: the language, the Blender add-on, the formatter and parsers, and the free modules of the standard library. The pack adds the modules above, their showcase files and its tutorials.</p>
 <table>
 <tr><th>Capability</th><th>Blender's own nodes</th><th>With the pack</th></tr>
 <tr><td>Cloners and effectors, MoGraph style</td><td>Partial — Raw instancing</td><td>Covered<br><span class="mods"><code>cloners</code> <code>effectors</code> <code>falloffs</code></span></td></tr>
 </table>
 
-<h2>Tutorial</h2>
+<h2 id="tutorials">Tutorial</h2>
 <a class="tuto-card" href="../tutorials/clone-wall.html">
   <img src="../tutorials/img/clone-wall-step8.webp" alt="" loading="lazy">
   <span class="body"><strong>The clone wall</strong><span>Build a Cinema 4D style MoGraph wall in Blender Geometry Nodes with the Motion Graphics pack: a grid cloner, random and noise effectors, falloffs that sweep across, springs, and colour by the effect's weight, in .bn.</span><span class="count">8 steps</span></span>

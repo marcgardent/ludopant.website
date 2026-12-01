@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galuchat strap — Smart Materials tutorial — Ludopant</title>
+<meta name="description" content="Shagreen, the stingray leather of galuchat, on a watch strap in Blender 5.3 and Cycles, written in .bn with the Smart Materials pack: pearls on a weighted Voronoi, large and small, sanded white, lacquered and pearly.">
+<link rel="canonical" href="https://ludopant.com/basenode-packs/tutorials/galuchat-strap.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ludopant">
+<meta property="og:title" content="Galuchat strap — Smart Materials tutorial — Ludopant">
+<meta property="og:description" content="Shagreen, the stingray leather of galuchat, on a watch strap in Blender 5.3 and Cycles, written in .bn with the Smart Materials pack: pearls on a weighted Voronoi, large and small, sanded white, lacquered and pearly.">
+<meta property="og:url" content="https://ludopant.com/basenode-packs/tutorials/galuchat-strap.html">
+<meta property="og:image" content="https://ludopant.com/basenode-packs/tutorials/img/galuchat-strap-step5.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../logo/ludopant.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../packs.css">
+<script type="module" src="https://blender.basenode.ludopant.com/view/bn-view.js"></script>
+<script type="module" src="https://blender.basenode.ludopant.com/view/bn-file.js"></script>
+</head>
+<body>
+<!-- Written by studio/ludopant.py of base-node-studio from its packs, stdlib and tutorials: edit those, not this file. -->
+
+<header class="top">
+  <div class="wrap">
+    <a href="../../" aria-label="Ludopant, home"><img class="logo" src="../../logo/ludopant.svg" alt="Ludopant"></a>
+    <nav>
+      <a href="../../#products">Products</a>
+      <a href="../../#studio">Studio</a>
+      <a href="../../#contact">Contact</a>
+      <a class="lang" href="../../fr/" hreflang="fr" lang="fr">FR</a>
+    </nav>
+  </div>
+</header>
+
+<main class="doc packs tuto">
+<div class="wrap">
+<p class="crumb"><a href="../../#products">Products</a> › <a href="../">BaseNode Packs</a> › <a href="../tutorials/">Tutorials</a> › Galuchat strap</p>
+<h1>Galuchat strap</h1>
+    <p class="lead">
+      A watch strap in galuchat, the stingray leather: round pearls packed side by side, from small to large, dyed in their grooves, sanded white on their tops, lacquered.
+      One material graph does it, <code>shagreen</code>, without UVs: this page sets its inputs one group at a time.
+    </p>
+    <p class="uses">Modules: <a class="tag" href="../smart-materials/#shagreen" title="shagreen">shagreen</a></p>
+    <figure>
+      <img src="img/galuchat-strap-step5.png" width="1000" height="1000" alt="Two watch straps close up on a grey cloth: one crimson, its red pearls in dark grooves; one black, its pale green pearls lacquered and pearly">
+      <figcaption>Where we are going. Two straps, one material each, five steps.</figcaption>
+    </figure>
+
+    <h2 id="before">Before you start</h2>
+    <p>
+      You need three things:
+    </p>
+    <ul>
+      <li><strong>Blender 5.3</strong>, with <strong>Cycles</strong>, which renders every picture of this page. EEVEE draws them close to it.</li>
+      <li>The <a href="https://blender.basenode.ludopant.com/#blender">Base Node add-on</a>, version 1.0.0 or later.</li>
+      <li>The <a href="../smart-materials/"><strong>Smart Materials</strong></a> pack, sold by the author of Base Node apart from the open source project. It carries the modules below. The steps on this page are free to read, copy and change; the modules they call are not.</li>
+    </ul>
+    <table>
+      <tr><th>Module</th><th>Pack</th><th>What it gives</th></tr>
+      <tr><td><code>shagreen</code></td><td>Smart Materials</td><td>The material <code>shagreen</code>: the pearls, their dye, sanding, lacquer and lustre.</td></tr>
+      <tr><td><code>voronoi2d</code></td><td>Smart Materials</td><td>The weighted Voronoi <code>shagreen</code> lays its pearls on: cells from triangles to hexagons, each as large as its weight.</td></tr>
+    </table>
+    <p>
+      Every block below is a complete <code>.bn</code> file, its code beside the nodes it builds. Drag the file icon of a block onto empty space in Blender's 3D Viewport and keep <em>Instantiate the Example</em>: a new object carries <code>galuchat_straps</code> at the 3D cursor, two straps 26 cm long with their material. Or press the copy button of the block, open a Geometry Node editor, press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> and pick <em>Add as Modifier</em>.
+    </p>
+    <p>
+      The straps are at their real size, so come close: a camera of 60 mm about 8 cm above them, looking down at 40°. The pictures of this page add a soft area light from the left, a dimmer one from the right and a grey room the lacquer reflects. The straps are in metres; a pearl is 2 to 4 mm wide.
+    </p>
+
+    <h2 id="step-1"><span class="n">1.</span> The pearls</h2>
+    <p>
+      The skin, raw: its pearls, its grooves, its dye. Nothing sanded, nothing lacquered yet.
+    </p>
+    <p class="file">step1_pearls.bn: <code>Navy</code>, <code>galuchat_straps</code>, <code>strap</code></p>
+    <bn-view graph="Navy" height="480"><script type="text/bn">
+// @module galuchat_strap_step1
+// @title Galuchat strap, step 1: the pearls
+// @author Base Node tutorials
+// @license MIT OR Apache-2.0
+// @target blender@5.3
+// @offer groups, example
+// @example galuchat_straps
+
+use shagreen
+
+shader(material: true) graph Navy() -> (surface: Shader, displacement: Vector) {
+  "Navy shagreen, raw: every pearl the same size, dyed, neither sanded nor lacquered"
+  skin = shagreen(
+    size: 0.0045,
+    projection: Box,
+    dye: (0.006, 0.01, 0.02, 1.0),
+    pearl: (0.72, 0.8, 0.86, 1.0),
+    weight: 0.0,
+    sanding: 0.0,
+    mottle: 0.0,
+    lacquer: 0.0,
+    nacre: 0.0,
+    falloff: 0.0)
+  return (surface: skin.bsdf, displacement: skin.displacement)
+}
+
+geometry graph galuchat_straps() -> Geometry {
+  "Two watch straps side by side, 26 cm by 2.4 cm, 3 mm thick, lying on a table with a soft wave"
+  front = strap(phase: 0.0)
+    |> TransformGeometry(rotation: (0.0, 0.0, 0.4887))
+    |> SetMaterial(material: Navy)
+  back = strap(phase: 1.7)
+    |> TransformGeometry(translation: (0.0, 0.034, 0.0), rotation: (0.0, 0.0, 0.4887))
+    |> SetMaterial(material: Navy)
+  return JoinGeometry(front, back)
+}
+
+geometry graph strap(phase: Float) -> Geometry {
+  "One strap: a strip whose height waves 8 mm along its length, made 3 mm thick"
+  strip = Grid(size_x: 0.26, size_y: 0.024, vertices_x: 261, vertices_y: 25)
+  waved = strip
+    |> SetPosition(offset: CombineXYZ(z: 0.004 * (1.0 + sin(Position().x * 22.0 + phase))))
+  return ExtrudeMesh(mesh: waved, offset_scale: 0.003, individual: false).mesh
+    |> SetShadeSmooth()
+}
+</script></bn-view>
+    <ol class="steps">
+      <li><strong>No UVs.</strong> <code>projection: Box</code> reads the pearls on the object's own coordinates, each face on the plane of its main axis: the strap, its edges and its ends need no unwrapping, with a seam where a face turns to another axis. <code>size</code> sets the scale of the skin, in metres: at 0.0045 the pearls are about 2.6 mm apart, the large ones wider.</li>
+      <li><strong>Two colours.</strong> <code>dye</code> is the colour the tanner gave the skin, in the grooves; <code>pearl</code> is the colour of a pearl once sanded. Raw, the pearls are dyed too: a step further, the sanding shows their colour.</li>
+      <li><strong>All alike.</strong> <code>weight</code> at 0: every pearl the same size, on a regular honeycomb a little shaken.</li>
+    </ol>
+    <figure>
+      <img src="img/galuchat-strap-step1.png" width="1000" height="1000" loading="lazy" alt="Two navy straps covered in small round bumps of one size, dark grooves between them, matt">
+      <figcaption>Step 1. Pearls of one size, dyed, raw.</figcaption>
+    </figure>
+
+    <h2 id="step-2"><span class="n">2.</span> Large and small</h2>
+    <p>
+      A real skin mixes large pearls among small ones. That is the weight:
+    </p>
+    <p class="file">step2_sizes.bn: <code>Navy</code>, <code>galuchat_straps</code>, <code>strap</code></p>
+    <bn-view graph="Navy" height="480"><script type="text/bn">
+// @module galuchat_strap_step2
+// @title Galuchat strap, step 2: large and small
+// @author Base Node tutorials
+// @license MIT OR Apache-2.0
+// @target blender@5.3
+// @offer groups, example
+// @example galuchat_straps
+
+use shagreen
+
+shader(material: true) graph Navy() -> (surface: Shader, displacement: Vector) {
+  "Navy shagreen, raw: a third of the pearls large, the rest small, all rounded"
+  skin = shagreen(
+    size: 0.0045,
+    projection: Box,
+    dye: (0.006, 0.01, 0.02, 1.0),
+    pearl: (0.72, 0.8, 0.86, 1.0),
+    weight: 0.8,
+    groove: 0.045,
+    roundness: 0.8,
+    sanding: 0.0,
+    mottle: 0.0,
+    lacquer: 0.0,
+    nacre: 0.0,
+    falloff: 0.0)
+  return (surface: skin.bsdf, displacement: skin.displacement)
+}
+
+geometry graph galuchat_straps() -> Geometry {
+  "Two watch straps side by side, 26 cm by 2.4 cm, 3 mm thick, lying on a table with a soft wave"
+  front = strap(phase: 0.0)
+    |> TransformGeometry(rotation: (0.0, 0.0, 0.4887))
+    |> SetMaterial(material: Navy)
+  back = strap(phase: 1.7)
+    |> TransformGeometry(translation: (0.0, 0.034, 0.0), rotation: (0.0, 0.0, 0.4887))
+    |> SetMaterial(material: Navy)
+  return JoinGeometry(front, back)
+}
+
+geometry graph strap(phase: Float) -> Geometry {
+  "One strap: a strip whose height waves 8 mm along its length, made 3 mm thick"
+  strip = Grid(size_x: 0.26, size_y: 0.024, vertices_x: 261, vertices_y: 25)
+  waved = strip
+    |> SetPosition(offset: CombineXYZ(z: 0.004 * (1.0 + sin(Position().x * 22.0 + phase))))
+  return ExtrudeMesh(mesh: waved, offset_scale: 0.003, individual: false).mesh
+    |> SetShadeSmooth()
+}
+</script></bn-view>
+    <ol class="steps">
+      <li><strong>The weight.</strong> <code>weight</code>, 0 to 1, is how much the large pearls take from their neighbours. Under it is a <em>weighted</em> Voronoi: each cell pushes its edges out by its weight, so a heavy cell grows and the light ones around it shrink into triangles and pentagons.</li>
+      <li><strong>How many are large.</strong> <code>large</code>, 0.35 by default: about a third of the pearls are heavy.</li>
+      <li><strong>Round, but packed.</strong> <code>roundness</code> rounds each cell by its own size, so a pearl is round yet still fills its place; <code>groove</code> is the width of the gap between two pearls, a fraction of a pearl.</li>
+    </ol>
+    <figure>
+      <img src="img/galuchat-strap-step2.png" width="1000" height="1000" loading="lazy" alt="The same straps, their bumps now of two sizes, large ones among small">
+      <figcaption>Step 2. A third of the pearls large, the rest fitted round them.</figcaption>
+    </figure>
+    <p class="try"><strong>Try:</strong> drive <code>weight</code> with a vertex group, through an <em>Attribute</em> node: large pearls along the spine of the skin, small ones on its flanks, as on a real stingray.</p>
+
+    <h2 id="step-3"><span class="n">3.</span> Sanded white</h2>
+    <p>
+      Galuchat is sanded flat after dyeing: the tops of the pearls lose the dye and show white, the grooves keep it.
+    </p>
+    <p class="file">step3_sanding.bn: <code>Navy</code>, <code>galuchat_straps</code>, <code>strap</code></p>
+    <bn-view graph="Navy" height="480"><script type="text/bn">
+// @module galuchat_strap_step3
+// @title Galuchat strap, step 3: sanded white
+// @author Base Node tutorials
+// @license MIT OR Apache-2.0
+// @target blender@5.3
+// @offer groups, example
+// @example galuchat_straps
+
+use shagreen
+
+shader(material: true) graph Navy() -> (surface: Shader, displacement: Vector) {
+  "Navy shagreen, sanded: the tops white with grey clouds, the dye in the grooves and on a dark shoulder; not lacquered yet"
+  skin = shagreen(
+    size: 0.0045,
+    projection: Box,
+    dye: (0.006, 0.01, 0.02, 1.0),
+    pearl: (0.72, 0.8, 0.86, 1.0),
+    weight: 0.8,
+    groove: 0.045,
+    roundness: 0.8,
+    shoulder: 0.16,
+    sanding: 0.8,
+    mottle: 0.9,
+    lacquer: 0.0,
+    nacre: 0.0,
+    falloff: 0.0)
+  return (surface: skin.bsdf, displacement: skin.displacement)
+}
+
+geometry graph galuchat_straps() -> Geometry {
+  "Two watch straps side by side, 26 cm by 2.4 cm, 3 mm thick, lying on a table with a soft wave"
+  front = strap(phase: 0.0)
+    |> TransformGeometry(rotation: (0.0, 0.0, 0.4887))
+    |> SetMaterial(material: Navy)
+  back = strap(phase: 1.7)
+    |> TransformGeometry(translation: (0.0, 0.034, 0.0), rotation: (0.0, 0.0, 0.4887))
+    |> SetMaterial(material: Navy)
+  return JoinGeometry(front, back)
+}
+
+geometry graph strap(phase: Float) -> Geometry {
+  "One strap: a strip whose height waves 8 mm along its length, made 3 mm thick"
+  strip = Grid(size_x: 0.26, size_y: 0.024, vertices_x: 261, vertices_y: 25)
+  waved = strip
+    |> SetPosition(offset: CombineXYZ(z: 0.004 * (1.0 + sin(Position().x * 22.0 + phase))))
+  return ExtrudeMesh(mesh: waved, offset_scale: 0.003, individual: false).mesh
+    |> SetShadeSmooth()
+}
+</script></bn-view>
+    <ol class="steps">
+      <li><strong>How deep.</strong> <code>sanding</code> is how far down the pearls are cut. The large pearls stand higher, so they are cut wider and whiter; the small ones stay greyer.</li>
+      <li><strong>The clouds.</strong> <code>mottle</code> leaves grey clouds of dye in the white, where the sanding did not reach.</li>
+      <li><strong>The shoulder.</strong> <code>shoulder</code> is the dark ring the dye leaves round each pearl, where it slopes down into the groove.</li>
+    </ol>
+    <figure>
+      <img src="img/galuchat-strap-step3.png" width="1000" height="1000" loading="lazy" alt="The straps with white pearl tops clouded with grey, each pearl ringed in dark navy">
+      <figcaption>Step 3. White tops, grey clouds, a navy ring round each pearl.</figcaption>
+    </figure>
+
+    <h2 id="step-4"><span class="n">4.</span> Lacquered</h2>
+    <p>
+      The finish: a lacquer over the skin, and the pearly lustre of the sanded tops.
+    </p>
+    <p class="file">step4_lacquer.bn: <code>Navy</code>, <code>galuchat_straps</code>, <code>strap</code></p>
+    <bn-view graph="Navy" height="480"><script type="text/bn">
+// @module galuchat_strap_step4
+// @title Galuchat strap, step 4: lacquered
+// @author Base Node tutorials
+// @license MIT OR Apache-2.0
+// @target blender@5.3
+// @offer groups, example
+// @example galuchat_straps
+
+use shagreen
+
+shader(material: true) graph Navy() -> (surface: Shader, displacement: Vector) {
+  "Navy shagreen, finished: sanded, lacquered, a pearly lustre, the white greying at grazing angles"
+  skin = shagreen(
+    size: 0.0045,
+    projection: Box,
+    dye: (0.006, 0.01, 0.02, 1.0),
+    pearl: (0.72, 0.8, 0.86, 1.0),
+    weight: 0.8,
+    groove: 0.045,
+    roundness: 0.8,
+    shoulder: 0.16,
+    sanding: 0.8,
+    mottle: 0.9,
+    relief: 0.12,
+    nacre: 0.4)
+  return (surface: skin.bsdf, displacement: skin.displacement)
+}
+
+geometry graph galuchat_straps() -> Geometry {
+  "Two watch straps side by side, 26 cm by 2.4 cm, 3 mm thick, lying on a table with a soft wave"
+  front = strap(phase: 0.0)
+    |> TransformGeometry(rotation: (0.0, 0.0, 0.4887))
+    |> SetMaterial(material: Navy)
+  back = strap(phase: 1.7)
+    |> TransformGeometry(translation: (0.0, 0.034, 0.0), rotation: (0.0, 0.0, 0.4887))
+    |> SetMaterial(material: Navy)
+  return JoinGeometry(front, back)
+}
+
+geometry graph strap(phase: Float) -> Geometry {
+  "One strap: a strip whose height waves 8 mm along its length, made 3 mm thick"
+  strip = Grid(size_x: 0.26, size_y: 0.024, vertices_x: 261, vertices_y: 25)
+  waved = strip
+    |> SetPosition(offset: CombineXYZ(z: 0.004 * (1.0 + sin(Position().x * 22.0 + phase))))
+  return ExtrudeMesh(mesh: waved, offset_scale: 0.003, individual: false).mesh
+    |> SetShadeSmooth()
+}
+</script></bn-view>
+    <ol class="steps">
+      <li><strong>The lacquer.</strong> Left at its default, 0.8, <code>lacquer</code> is a clear coat over everything: the lights now show on the strap.</li>
+      <li><strong>The lustre.</strong> <code>nacre</code> is a thin film on the sanded tops whose colours shift with the angle, a little different from pearl to pearl.</li>
+      <li><strong>White face on, grey aside.</strong> <code>falloff</code> greys the white as the surface turns away from the eye: past <code>angle</code> degrees off the normal, over <code>softness</code> degrees. Each pearl's rim greys before its top, and the far end of the strap before its near end.</li>
+      <li><strong>The relief.</strong> <code>relief</code> is the height of a pearl, in pearl widths: 0.12 for a rounded dome.</li>
+    </ol>
+    <figure>
+      <img src="img/galuchat-strap-step4.png" width="1000" height="1000" loading="lazy" alt="The navy straps lacquered: highlights along them, the white pearls greying towards the far end">
+      <figcaption>Step 4. The navy strap, finished.</figcaption>
+    </figure>
+
+    <h2 id="step-5"><span class="n">5.</span> Two skins</h2>
+    <p>
+      The same strap in two other skins, one material each:
+    </p>
+    <p class="file">step5_two_skins.bn: <code>Onyx</code>, <code>Crimson</code>, <code>galuchat_straps</code>, <code>strap</code></p>
+    <bn-view graph="Onyx" height="480"><script type="text/bn">
+// @module galuchat_strap_step5
+// @title Galuchat strap, step 5: two skins
+// @author Base Node tutorials
+// @license MIT OR Apache-2.0
+// @target blender@5.3
+// @offer groups, example
+// @example galuchat_straps
+
+use shagreen
+
+shader(material: true) graph Onyx() -> (surface: Shader, displacement: Vector) {
+  "Black shagreen: pale green pearls in a regular honeycomb, sanded lightly, a full lacquer and a strong nacre"
+  skin = shagreen(
+    size: 0.0045,
+    projection: Box,
+    dye: (0.0, 0.0, 0.0, 1.0),
+    pearl: (0.79, 0.86, 0.76, 1.0),
+    weight: 0.8,
+    large: 0.25,
+    randomness: 0.0,
+    groove: 0.045,
+    roundness: 0.8,
+    shoulder: 0.16,
+    sanding: 0.3,
+    mottle: 1.0,
+    relief: 0.12,
+    roughness: 0.5,
+    lacquer: 1.0,
+    nacre: 1.0)
+  return (surface: skin.bsdf, displacement: skin.displacement)
+}
+
+shader(material: true) graph Crimson() -> (surface: Shader, displacement: Vector) {
+  "Crimson shagreen: dyed through, the pearls red as the dye, sanded lightly"
+  skin = shagreen(
+    size: 0.0045,
+    projection: Box,
+    dye: (0.1, 0.013, 0.015, 1.0),
+    pearl: (0.86, 0.0024, 0.021, 1.0),
+    weight: 0.8,
+    groove: 0.045,
+    roundness: 0.8,
+    shoulder: 0.16,
+    sanding: 0.3,
+    relief: 0.12,
+    nacre: 0.4,
+    seed: 5)
+  return (surface: skin.bsdf, displacement: skin.displacement)
+}
+
+geometry graph galuchat_straps() -> Geometry {
+  "Two watch straps side by side, 26 cm by 2.4 cm, 3 mm thick, lying on a table with a soft wave"
+  front = strap(phase: 0.0)
+    |> TransformGeometry(rotation: (0.0, 0.0, 0.4887))
+    |> SetMaterial(material: Onyx)
+  back = strap(phase: 1.7)
+    |> TransformGeometry(translation: (0.0, 0.034, 0.0), rotation: (0.0, 0.0, 0.4887))
+    |> SetMaterial(material: Crimson)
+  return JoinGeometry(front, back)
+}
+
+geometry graph strap(phase: Float) -> Geometry {
+  "One strap: a strip whose height waves 8 mm along its length, made 3 mm thick"
+  strip = Grid(size_x: 0.26, size_y: 0.024, vertices_x: 261, vertices_y: 25)
+  waved = strip
+    |> SetPosition(offset: CombineXYZ(z: 0.004 * (1.0 + sin(Position().x * 22.0 + phase))))
+  return ExtrudeMesh(mesh: waved, offset_scale: 0.003, individual: false).mesh
+    |> SetShadeSmooth()
+}
+</script></bn-view>
+    <ol class="steps">
+      <li><strong>Onyx.</strong> A black dye and pale green pearls on a regular honeycomb, <code>randomness</code> at 0; fewer large pearls, <code>large</code> at 0.25; sanded lightly, a full lacquer and a full nacre.</li>
+      <li><strong>Crimson.</strong> The pearls as red as the dye: sanding does not whiten what was never white. <code>seed</code> lays another skin, so the two straps do not repeat each other.</li>
+    </ol>
+    <figure>
+      <img src="img/galuchat-strap-step5.png" width="1000" height="1000" loading="lazy" alt="Two straps: the far one crimson, its red pearls in dark grooves; the near one black with pale green pearls">
+      <figcaption>Step 5. Onyx and crimson.</figcaption>
+    </figure>
+
+    <h2 id="tune">The knobs</h2>
+    <table>
+      <tr><th>Name</th><th>What it does</th></tr>
+      <tr><td><code>size</code>, <code>projection</code></td><td>The scale of the skin, in metres (the pearls are about 0.6 times it apart); UV, or Box for a mesh without UVs.</td></tr>
+      <tr><td><code>dye</code>, <code>pearl</code></td><td>The colour in the grooves, and the colour of a sanded pearl.</td></tr>
+      <tr><td><code>weight</code>, <code>large</code></td><td>How much the large pearls grow over their neighbours, and how many are large.</td></tr>
+      <tr><td><code>randomness</code>, <code>seed</code></td><td>How far the pearls stray from a regular honeycomb; another skin.</td></tr>
+      <tr><td><code>groove</code>, <code>corner</code>, <code>roundness</code></td><td>The gap between pearls, the rounding of their corners, and how round each is for its size.</td></tr>
+      <tr><td><code>shoulder</code>, <code>sanding</code>, <code>mottle</code></td><td>The dark ring round each pearl, how deep they are sanded, the grey clouds in the white.</td></tr>
+      <tr><td><code>relief</code></td><td>The height of a pearl, in pearl widths, for the bump and the displacement.</td></tr>
+      <tr><td><code>roughness</code>, <code>lacquer</code></td><td>The roughness of the skin, and the clear coat over it.</td></tr>
+      <tr><td><code>nacre</code>, <code>translucency</code></td><td>The pearly lustre of the sanded tops, and the light let into the pearls.</td></tr>
+      <tr><td><code>falloff</code>, <code>angle</code>, <code>softness</code></td><td>How much the white greys at grazing angles, past which angle, over how many degrees.</td></tr>
+    </table>
+
+    <h2 id="files">Take it to Blender</h2>
+    <p>
+      The two skins, in one file. Drag the card onto empty space in Blender's 3D Viewport and keep <em>Instantiate the Example</em>. A click on the card downloads the file.
+    </p>
+    <bn-file><script type="text/bn">
+// @module galuchat_strap_step5
+// @title Galuchat strap, step 5: two skins
+// @author Base Node tutorials
+// @license MIT OR Apache-2.0
+// @target blender@5.3
+// @offer groups, example
+// @example galuchat_straps
+
+use shagreen
+
+shader(material: true) graph Onyx() -> (surface: Shader, displacement: Vector) {
+  "Black shagreen: pale green pearls in a regular honeycomb, sanded lightly, a full lacquer and a strong nacre"
+  skin = shagreen(
+    size: 0.0045,
+    projection: Box,
+    dye: (0.0, 0.0, 0.0, 1.0),
+    pearl: (0.79, 0.86, 0.76, 1.0),
+    weight: 0.8,
+    large: 0.25,
+    randomness: 0.0,
+    groove: 0.045,
+    roundness: 0.8,
+    shoulder: 0.16,
+    sanding: 0.3,
+    mottle: 1.0,
+    relief: 0.12,
+    roughness: 0.5,
+    lacquer: 1.0,
+    nacre: 1.0)
+  return (surface: skin.bsdf, displacement: skin.displacement)
+}
+
+shader(material: true) graph Crimson() -> (surface: Shader, displacement: Vector) {
+  "Crimson shagreen: dyed through, the pearls red as the dye, sanded lightly"
+  skin = shagreen(
+    size: 0.0045,
+    projection: Box,
+    dye: (0.1, 0.013, 0.015, 1.0),
+    pearl: (0.86, 0.0024, 0.021, 1.0),
+    weight: 0.8,
+    groove: 0.045,
+    roundness: 0.8,
+    shoulder: 0.16,
+    sanding: 0.3,
+    relief: 0.12,
+    nacre: 0.4,
+    seed: 5)
+  return (surface: skin.bsdf, displacement: skin.displacement)
+}
+
+geometry graph galuchat_straps() -> Geometry {
+  "Two watch straps side by side, 26 cm by 2.4 cm, 3 mm thick, lying on a table with a soft wave"
+  front = strap(phase: 0.0)
+    |> TransformGeometry(rotation: (0.0, 0.0, 0.4887))
+    |> SetMaterial(material: Onyx)
+  back = strap(phase: 1.7)
+    |> TransformGeometry(translation: (0.0, 0.034, 0.0), rotation: (0.0, 0.0, 0.4887))
+    |> SetMaterial(material: Crimson)
+  return JoinGeometry(front, back)
+}
+
+geometry graph strap(phase: Float) -> Geometry {
+  "One strap: a strip whose height waves 8 mm along its length, made 3 mm thick"
+  strip = Grid(size_x: 0.26, size_y: 0.024, vertices_x: 261, vertices_y: 25)
+  waved = strip
+    |> SetPosition(offset: CombineXYZ(z: 0.004 * (1.0 + sin(Position().x * 22.0 + phase))))
+  return ExtrudeMesh(mesh: waved, offset_scale: 0.003, individual: false).mesh
+    |> SetShadeSmooth()
+}
+</script></bn-file>
+    <p>The steps before it:</p>
+    <div class="cards">
+      <bn-file><script type="text/bn">
+// @module galuchat_strap_step1
+// @title Galuchat strap, step 1: the pearls
+// @author Base Node tutorials
+// @license MIT OR Apache-2.0
+// @target blender@5.3
+// @offer groups, example
+// @example galuchat_straps
+
+use shagreen
+
+shader(material: true) graph Navy() -> (surface: Shader, displacement: Vector) {
+  "Navy shagreen, raw: every pearl the same size, dyed, neither sanded nor lacquered"
+  skin = shagreen(
+    size: 0.0045,
+    projection: Box,
+    dye: (0.006, 0.01, 0.02, 1.0),
+    pearl: (0.72, 0.8, 0.86, 1.0),
+    weight: 0.0,
+    sanding: 0.0,
+    mottle: 0.0,
+    lacquer: 0.0,
+    nacre: 0.0,
+    falloff: 0.0)
+  return (surface: skin.bsdf, displacement: skin.displacement)
+}
+
+geometry graph galuchat_straps() -> Geometry {
+  "Two watch straps side by side, 26 cm by 2.4 cm, 3 mm thick, lying on a table with a soft wave"
+  front = strap(phase: 0.0)
+    |> TransformGeometry(rotation: (0.0, 0.0, 0.4887))
+    |> SetMaterial(material: Navy)
+  back = strap(phase: 1.7)
+    |> TransformGeometry(translation: (0.0, 0.034, 0.0), rotation: (0.0, 0.0, 0.4887))
+    |> SetMaterial(material: Navy)
+  return JoinGeometry(front, back)
+}
+
+geometry graph strap(phase: Float) -> Geometry {
+  "One strap: a strip whose height waves 8 mm along its length, made 3 mm thick"
+  strip = Grid(size_x: 0.26, size_y: 0.024, vertices_x: 261, vertices_y: 25)
+  waved = strip
+    |> SetPosition(offset: CombineXYZ(z: 0.004 * (1.0 + sin(Position().x * 22.0 + phase))))
+  return ExtrudeMesh(mesh: waved, offset_scale: 0.003, individual: false).mesh
+    |> SetShadeSmooth()
+}
+</script></bn-file>
+      <bn-file><script type="text/bn">
+// @module galuchat_strap_step2
+// @title Galuchat strap, step 2: large and small
+// @author Base Node tutorials
+// @license MIT OR Apache-2.0
+// @target blender@5.3
+// @offer groups, example
+// @example galuchat_straps
+
+use shagreen
+
+shader(material: true) graph Navy() -> (surface: Shader, displacement: Vector) {
+  "Navy shagreen, raw: a third of the pearls large, the rest small, all rounded"
+  skin = shagreen(
+    size: 0.0045,
+    projection: Box,
+    dye: (0.006, 0.01, 0.02, 1.0),
+    pearl: (0.72, 0.8, 0.86, 1.0),
+    weight: 0.8,
+    groove: 0.045,
+    roundness: 0.8,
+    sanding: 0.0,
+    mottle: 0.0,
+    lacquer: 0.0,
+    nacre: 0.0,
+    falloff: 0.0)
+  return (surface: skin.bsdf, displacement: skin.displacement)
+}
+
+geometry graph galuchat_straps() -> Geometry {
+  "Two watch straps side by side, 26 cm by 2.4 cm, 3 mm thick, lying on a table with a soft wave"
+  front = strap(phase: 0.0)
+    |> TransformGeometry(rotation: (0.0, 0.0, 0.4887))
+    |> SetMaterial(material: Navy)
+  back = strap(phase: 1.7)
+    |> TransformGeometry(translation: (0.0, 0.034, 0.0), rotation: (0.0, 0.0, 0.4887))
+    |> SetMaterial(material: Navy)
+  return JoinGeometry(front, back)
+}
+
+geometry graph strap(phase: Float) -> Geometry {
+  "One strap: a strip whose height waves 8 mm along its length, made 3 mm thick"
+  strip = Grid(size_x: 0.26, size_y: 0.024, vertices_x: 261, vertices_y: 25)
+  waved = strip
+    |> SetPosition(offset: CombineXYZ(z: 0.004 * (1.0 + sin(Position().x * 22.0 + phase))))
+  return ExtrudeMesh(mesh: waved, offset_scale: 0.003, individual: false).mesh
+    |> SetShadeSmooth()
+}
+</script></bn-file>
+      <bn-file><script type="text/bn">
+// @module galuchat_strap_step3
+// @title Galuchat strap, step 3: sanded white
+// @author Base Node tutorials
+// @license MIT OR Apache-2.0
+// @target blender@5.3
+// @offer groups, example
+// @example galuchat_straps
+
+use shagreen
+
+shader(material: true) graph Navy() -> (surface: Shader, displacement: Vector) {
+  "Navy shagreen, sanded: the tops white with grey clouds, the dye in the grooves and on a dark shoulder; not lacquered yet"
+  skin = shagreen(
+    size: 0.0045,
+    projection: Box,
+    dye: (0.006, 0.01, 0.02, 1.0),
+    pearl: (0.72, 0.8, 0.86, 1.0),
+    weight: 0.8,
+    groove: 0.045,
+    roundness: 0.8,
+    shoulder: 0.16,
+    sanding: 0.8,
+    mottle: 0.9,
+    lacquer: 0.0,
+    nacre: 0.0,
+    falloff: 0.0)
+  return (surface: skin.bsdf, displacement: skin.displacement)
+}
+
+geometry graph galuchat_straps() -> Geometry {
+  "Two watch straps side by side, 26 cm by 2.4 cm, 3 mm thick, lying on a table with a soft wave"
+  front = strap(phase: 0.0)
+    |> TransformGeometry(rotation: (0.0, 0.0, 0.4887))
+    |> SetMaterial(material: Navy)
+  back = strap(phase: 1.7)
+    |> TransformGeometry(translation: (0.0, 0.034, 0.0), rotation: (0.0, 0.0, 0.4887))
+    |> SetMaterial(material: Navy)
+  return JoinGeometry(front, back)
+}
+
+geometry graph strap(phase: Float) -> Geometry {
+  "One strap: a strip whose height waves 8 mm along its length, made 3 mm thick"
+  strip = Grid(size_x: 0.26, size_y: 0.024, vertices_x: 261, vertices_y: 25)
+  waved = strip
+    |> SetPosition(offset: CombineXYZ(z: 0.004 * (1.0 + sin(Position().x * 22.0 + phase))))
+  return ExtrudeMesh(mesh: waved, offset_scale: 0.003, individual: false).mesh
+    |> SetShadeSmooth()
+}
+</script></bn-file>
+      <bn-file><script type="text/bn">
+// @module galuchat_strap_step4
+// @title Galuchat strap, step 4: lacquered
+// @author Base Node tutorials
+// @license MIT OR Apache-2.0
+// @target blender@5.3
+// @offer groups, example
+// @example galuchat_straps
+
+use shagreen
+
+shader(material: true) graph Navy() -> (surface: Shader, displacement: Vector) {
+  "Navy shagreen, finished: sanded, lacquered, a pearly lustre, the white greying at grazing angles"
+  skin = shagreen(
+    size: 0.0045,
+    projection: Box,
+    dye: (0.006, 0.01, 0.02, 1.0),
+    pearl: (0.72, 0.8, 0.86, 1.0),
+    weight: 0.8,
+    groove: 0.045,
+    roundness: 0.8,
+    shoulder: 0.16,
+    sanding: 0.8,
+    mottle: 0.9,
+    relief: 0.12,
+    nacre: 0.4)
+  return (surface: skin.bsdf, displacement: skin.displacement)
+}
+
+geometry graph galuchat_straps() -> Geometry {
+  "Two watch straps side by side, 26 cm by 2.4 cm, 3 mm thick, lying on a table with a soft wave"
+  front = strap(phase: 0.0)
+    |> TransformGeometry(rotation: (0.0, 0.0, 0.4887))
+    |> SetMaterial(material: Navy)
+  back = strap(phase: 1.7)
+    |> TransformGeometry(translation: (0.0, 0.034, 0.0), rotation: (0.0, 0.0, 0.4887))
+    |> SetMaterial(material: Navy)
+  return JoinGeometry(front, back)
+}
+
+geometry graph strap(phase: Float) -> Geometry {
+  "One strap: a strip whose height waves 8 mm along its length, made 3 mm thick"
+  strip = Grid(size_x: 0.26, size_y: 0.024, vertices_x: 261, vertices_y: 25)
+  waved = strip
+    |> SetPosition(offset: CombineXYZ(z: 0.004 * (1.0 + sin(Position().x * 22.0 + phase))))
+  return ExtrudeMesh(mesh: waved, offset_scale: 0.003, individual: false).mesh
+    |> SetShadeSmooth()
+}
+</script></bn-file>
+    </div>
+</div>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <span>© 2026 Ludopant Creative Studio</span>
+    <span><a href="../../legal-notice.html">Legal notice</a> · <a href="https://github.com/marcgardent">GitHub</a></span>
+    <p class="tm">Blender is a trademark of the Blender Foundation. The other products named on this page are trademarks of their owners, named here for comparison only; Ludopant is not affiliated with them.</p>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -52,15 +52,15 @@
 <p>A module is a <code>.bn</code> file of node groups. Once the pack is installed, a graph calls it with <code>use</code>, and Blender builds its groups.</p>
 <table>
 <tr><th>Module</th><th>What it gives</th></tr>
-<tr><td><code>grain</code></td><td>Compositor film grain after Nuke's Grain and Regrain: grain of its own size, irregularity and intensity per channel from noise textures on the pixels, seeded and animated, less of it in the blacks by a luma response, the Kodak stocks of Nuke's presets (5248, 5279, FX214, GT5274, 5217, 5218), regrain by the high pass of a grain plate, a simple degrain by bilateral blur</td></tr>
-<tr><td><code>keying</code></td><td>Compositor keying tools after Nuke: IBK gizmo screen subtraction and IBK colour clean plate by push-pull, despill by average, red or blue limit or both with its spill map and luminance restore, matte clean, soft erode, choke, edge matte, core and edge merge, edge extend</td></tr>
-<tr><td><code>light</code></td><td>Compositor light effects after Nuke: Glow of blurs of doubling size over a tolerance, LightWrap of the background on the foreground's edges by plus or screen, glow of exponential falloff, anamorphic streak of the highlights, glow around a matte's edges</td></tr>
-<tr><td><code>passes</code></td><td>Compositor tools on Cycles render passes: beauty rebuilt from its light passes, position, box, normal and depth mattes, depth fog, relight</td></tr>
-<tr><td><code>vr360</code></td><td>Compositor 360° projections after Nuke's SphericalTransform and Cara VR: a camera view of a latlong and back, latlong rotation by yaw, pitch and roll, 3 × 2 cubemap and back, equidistant fisheye and back, little planet, each as its STMap and its image</td></tr>
+<tr id="grain"><td><code>grain</code></td><td>Compositor film grain after Nuke's Grain and Regrain: grain of its own size, irregularity and intensity per channel from noise textures on the pixels, seeded and animated, less of it in the blacks by a luma response, the Kodak stocks of Nuke's presets (5248, 5279, FX214, GT5274, 5217, 5218), regrain by the high pass of a grain plate, a simple degrain by bilateral blur<br><span class="mods">Used in <a href="../tutorials/final-shot.html">The final shot</a> (<code>grain 5279</code>)</span></td></tr>
+<tr id="keying"><td><code>keying</code></td><td>Compositor keying tools after Nuke: IBK gizmo screen subtraction and IBK colour clean plate by push-pull, despill by average, red or blue limit or both with its spill map and luminance restore, matte clean, soft erode, choke, edge matte, core and edge merge, edge extend</td></tr>
+<tr id="light"><td><code>light</code></td><td>Compositor light effects after Nuke: Glow of blurs of doubling size over a tolerance, LightWrap of the background on the foreground's edges by plus or screen, glow of exponential falloff, anamorphic streak of the highlights, glow around a matte's edges<br><span class="mods">Used in <a href="../tutorials/final-shot.html">The final shot</a> (<code>glow</code>, <code>light wrap</code>)</span></td></tr>
+<tr id="passes"><td><code>passes</code></td><td>Compositor tools on Cycles render passes: beauty rebuilt from its light passes, position, box, normal and depth mattes, depth fog, relight<br><span class="mods">Used in <a href="../tutorials/final-shot.html">The final shot</a> (<code>rebuild beauty</code>, <code>p matte</code>, <code>depth slice</code>, <code>depth fog</code>, <code>relight</code>)</span></td></tr>
+<tr id="vr360"><td><code>vr360</code></td><td>Compositor 360° projections after Nuke's SphericalTransform and Cara VR: a camera view of a latlong and back, latlong rotation by yaw, pitch and roll, 3 × 2 cubemap and back, equidistant fisheye and back, little planet, each as its STMap and its image</td></tr>
 </table>
 
 <h2>Free in Base Node, and what the pack adds</h2>
-<p>Free and open source, on <a href="https://blender.basenode.ludopant.com/">the Base Node site</a>: the language, the Blender add-on, the formatter and parsers, and the free modules of the standard library. The pack's modules build on the free modules <code>grade</code>, <code>merge</code>, <code>stmap</code>. The pack adds the modules above, their showcase files and this tutorial.</p>
+<p>Free and open source, on <a href="https://blender.basenode.ludopant.com/">the Base Node site</a>: the language, the Blender add-on, the formatter and parsers, and the free modules of the standard library. The pack's modules build on the free modules <code>grade</code>, <code>merge</code>, <code>stmap</code>. The pack adds the modules above, their showcase files and its tutorials.</p>
 <table>
 <tr><th>Capability</th><th>Blender's own nodes</th><th>With the pack</th></tr>
 <tr><td>IBK keying, despill</td><td>Partial</td><td>Covered<br><span class="mods"><code>keying</code></span></td></tr>
@@ -70,7 +70,7 @@
 <tr><td>Beauty rebuilt from render passes, relight</td><td>Partial</td><td>Covered<br><span class="mods"><code>passes</code></span></td></tr>
 </table>
 
-<h2>Tutorial</h2>
+<h2 id="tutorials">Tutorial</h2>
 <a class="tuto-card" href="../tutorials/final-shot.html">
   <img src="../tutorials/img/final-shot-hero.png" alt="" loading="lazy">
   <span class="body"><strong>The final shot</strong><span>Finish a Cycles render in Blender's compositor, Nuke style: the beauty rebuilt from its passes, a light added, depth haze, glow, light wrap, film grain and a grade, one step at a time in .bn.</span><span class="count">7 steps</span></span>

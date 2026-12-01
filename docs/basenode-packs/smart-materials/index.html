@@ -52,15 +52,15 @@
 <p>A module is a <code>.bn</code> file of node groups. Once the pack is installed, a graph calls it with <code>use</code>, and Blender builds its groups.</p>
 <table>
 <tr><th>Module</th><th>What it gives</th></tr>
-<tr><td><code>generators</code></td><td>The generators of a texture painter's smart materials, as shader groups that turn the mesh maps into masks: levels (Histogram Scan), grunge, curvature, occlusion, edge wear, metal edge wear, dirt, dust, dripping rust, position, 3D distance, light</td></tr>
-<tr><td><code>mesh_effects</code></td><td>Wear a texture painter can only paint, made in the mesh by Geometry Nodes: chips knocked off the edges, dents, rivets and stitches along the seams, rust and dirt streaked down the walls from their tops and the rivets as a stain, paint or oil run down them in the material under them, wearing what it wears, dust settled in the corners; each stores where it acted, and a shader group reads it</td></tr>
-<tr><td><code>mesh_maps</code></td><td>Mesh maps computed live by Geometry Nodes and stored as attributes, as a texture painter bakes them: curvature, ambient occlusion, thickness, position, islands, and the sky a point sees above it; and the shader group that reads them</td></tr>
-<tr><td><code>shagreen</code></td><td>Shagreen, the stingray leather of galuchat: pearls from triangles to hexagons, their corners rounded, packed edge to edge by a weighted Voronoi, large ones and small ones squeezed between them, a weight for their size; the grooves dyed and lacquered, the pearls sanded white on top with grey clouds; on the UV map or boxed on the object, its pearl size in metres</td></tr>
-<tr><td><code>voronoi2d</code></td><td>Weighted 2D Voronoi (power diagram) for shaders: each site of a jittered grid carries a weight, random or given by a closure read at the site, which widens its cell over its neighbours'; the cell's point, weight and id, the distances to its two nearest edges, and its rim inset and rounded, for cells from triangles to hexagons</td></tr>
+<tr id="generators"><td><code>generators</code></td><td>The generators of a texture painter's smart materials, as shader groups that turn the mesh maps into masks: levels (Histogram Scan), grunge, curvature, occlusion, edge wear, metal edge wear, dirt, dust, dripping rust, position, 3D distance, light<br><span class="mods">Used in <a href="../tutorials/smart-crate.html">Smart crate</a> (<code>metal edge wear</code>, <code>dirt</code>, <code>dust</code>, <code>dripping rust</code>); <a href="https://blender.basenode.ludopant.com/tutorials/stylized-rock.html">Stylized rock</a> (<code>curvature mask</code>)</span></td></tr>
+<tr id="mesh_effects"><td><code>mesh_effects</code></td><td>Wear a texture painter can only paint, made in the mesh by Geometry Nodes: chips knocked off the edges, dents, rivets and stitches along the seams, rust and dirt streaked down the walls from their tops and the rivets as a stain, paint or oil run down them in the material under them, wearing what it wears, dust settled in the corners; each stores where it acted, and a shader group reads it<br><span class="mods">Used in <a href="../tutorials/smart-crate.html">Smart crate</a> (<code>chip edges</code>, <code>dents</code>, <code>rivets</code>, <code>streaks</code>, <code>drips</code>, <code>dust scatter</code>, <code>mesh effects read</code>); <a href="https://blender.basenode.ludopant.com/tutorials/stylized-rock.html">Stylized rock</a> (<code>chip edges</code>, <code>dents</code>, <code>mesh effects read</code>)</span></td></tr>
+<tr id="mesh_maps"><td><code>mesh_maps</code></td><td>Mesh maps computed live by Geometry Nodes and stored as attributes, as a texture painter bakes them: curvature, ambient occlusion, thickness, position, islands, and the sky a point sees above it; and the shader group that reads them<br><span class="mods">Used in <a href="../tutorials/smart-crate.html">Smart crate</a> (<code>mesh maps</code>); <a href="https://blender.basenode.ludopant.com/tutorials/stylized-rock.html">Stylized rock</a> (<code>mesh maps</code>)</span></td></tr>
+<tr id="shagreen"><td><code>shagreen</code></td><td>Shagreen, the stingray leather of galuchat: pearls from triangles to hexagons, their corners rounded, packed edge to edge by a weighted Voronoi, large ones and small ones squeezed between them, a weight for their size; the grooves dyed and lacquered, the pearls sanded white on top with grey clouds; on the UV map or boxed on the object, its pearl size in metres<br><span class="mods">Used in <a href="../tutorials/galuchat-strap.html">Galuchat strap</a> (<code>shagreen</code>)</span></td></tr>
+<tr id="voronoi2d"><td><code>voronoi2d</code></td><td>Weighted 2D Voronoi (power diagram) for shaders: each site of a jittered grid carries a weight, random or given by a closure read at the site, which widens its cell over its neighbours'; the cell's point, weight and id, the distances to its two nearest edges, and its rim inset and rounded, for cells from triangles to hexagons</td></tr>
 </table>
 
 <h2>Free in Base Node, and what the pack adds</h2>
-<p>Free and open source, on <a href="https://blender.basenode.ludopant.com/">the Base Node site</a>: the language, the Blender add-on, the formatter and parsers, and the free modules of the standard library. The pack adds the modules above, their showcase files and this tutorial.</p>
+<p>Free and open source, on <a href="https://blender.basenode.ludopant.com/">the Base Node site</a>: the language, the Blender add-on, the formatter and parsers, and the free modules of the standard library. The pack adds the modules above, their showcase files and its tutorials.</p>
 <table>
 <tr><th>Capability</th><th>Blender's own nodes</th><th>With the pack</th></tr>
 <tr><td>Live mesh maps (curvature, AO, thickness)</td><td>No</td><td>Covered<br><span class="mods"><code>mesh_maps</code></span></td></tr>
@@ -68,10 +68,18 @@
 <tr><td>Smart-material generators (edge wear, dirt, grunge)</td><td>No</td><td>Covered<br><span class="mods"><code>generators</code></span></td></tr>
 </table>
 
-<h2>Tutorial</h2>
+<h2 id="tutorials">Tutorials</h2>
 <a class="tuto-card" href="../tutorials/smart-crate.html">
   <img src="../tutorials/img/smart-crate-step5.png" alt="" loading="lazy">
   <span class="body"><strong>Smart crate</strong><span>Weather a steel crate in Blender by assembling Base Node's smart materials: mesh maps, generators and mesh effects, one line or one layer at a time, in .bn.</span><span class="count">5 steps</span></span>
+</a>
+<a class="tuto-card" href="../tutorials/galuchat-strap.html">
+  <img src="../tutorials/img/galuchat-strap-step5.png" alt="" loading="lazy">
+  <span class="body"><strong>Galuchat strap</strong><span>Shagreen, the stingray leather of galuchat, on a watch strap in Blender 5.3 and Cycles, written in .bn with the Smart Materials pack: pearls on a weighted Voronoi, large and small, sanded white, lacquered and pearly.</span><span class="count">5 steps</span></span>
+</a>
+<a class="tuto-card" href="https://blender.basenode.ludopant.com/tutorials/stylized-rock.html">
+  <img src="../tutorials/img/stylized-rock-step6.png" alt="" loading="lazy">
+  <span class="body"><strong>Stylized rock</strong><span>A stylized rock generator in Blender Geometry Nodes, written in .bn: flat facets, clay, cracks, pits and bright edges from the Smart Materials pack, then a mini planet of rocks, a seed each.</span><span class="count">6 steps</span></span>
 </a>
 
 <h2>Compared</h2>

@@ -52,18 +52,18 @@
 <p>A module is a <code>.bn</code> file of node groups. Once the pack is installed, a graph calls it with <code>use</code>, and Blender builds its groups.</p>
 <table>
 <tr><th>Module</th><th>What it gives</th></tr>
-<tr><td><code>biomes</code></td><td>Biomes of several scatter layers in one graph (trees, bushes, rocks and grass from collections), each with its own density, spacing, slope and altitude rules, kept its radius off the layers before it; level of detail by distance to the camera with a proxy, thinning and culling far away, and view-frustum culling from a camera's own projection or a field of view</td></tr>
-<tr><td><code>scatter</code></td><td>Rule-based scattering on a surface: points by density per square metre with Poisson-disk spacing, weighted by a named attribute or vertex group, kept where the rules allow (slope range, altitude band, clearance from paths, curves or points, noise patches), their mask soft at its edges; instances aligned to the normal or up, spun, tilted and scaled at random for a seed, smaller at the edge of the mask; a later layer kept a radius off an earlier one</td></tr>
+<tr id="biomes"><td><code>biomes</code></td><td>Biomes of several scatter layers in one graph (trees, bushes, rocks and grass from collections), each with its own density, spacing, slope and altitude rules, kept its radius off the layers before it; level of detail by distance to the camera with a proxy, thinning and culling far away, and view-frustum culling from a camera's own projection or a field of view<br><span class="mods">Used in <a href="../tutorials/forest-edge.html">Forest edge</a> (<code>camera view</code>, <code>biome layer</code>)</span></td></tr>
+<tr id="scatter"><td><code>scatter</code></td><td>Rule-based scattering on a surface: points by density per square metre with Poisson-disk spacing, weighted by a named attribute or vertex group, kept where the rules allow (slope range, altitude band, clearance from paths, curves or points, noise patches), their mask soft at its edges; instances aligned to the normal or up, spun, tilted and scaled at random for a seed, smaller at the edge of the mask; a later layer kept a radius off an earlier one<br><span class="mods">Used in <a href="../tutorials/forest-edge.html">Forest edge</a> (<code>scatter</code>, <code>place instances</code>)</span></td></tr>
 </table>
 
 <h2>Free in Base Node, and what the pack adds</h2>
-<p>Free and open source, on <a href="https://blender.basenode.ludopant.com/">the Base Node site</a>: the language, the Blender add-on, the formatter and parsers, and the free modules of the standard library. The pack adds the modules above, their showcase files and this tutorial.</p>
+<p>Free and open source, on <a href="https://blender.basenode.ludopant.com/">the Base Node site</a>: the language, the Blender add-on, the formatter and parsers, and the free modules of the standard library. The pack adds the modules above, their showcase files and its tutorials.</p>
 <table>
 <tr><th>Capability</th><th>Blender's own nodes</th><th>With the pack</th></tr>
 <tr><td>Rule-based scattering and biomes</td><td>Partial</td><td>Covered — Poisson-disk spacing, layers, LOD and frustum culling<br><span class="mods"><code>scatter</code> <code>biomes</code></span></td></tr>
 </table>
 
-<h2>Tutorial</h2>
+<h2 id="tutorials">Tutorial</h2>
 <a class="tuto-card" href="../tutorials/forest-edge.html">
   <img src="../tutorials/img/forest-edge-close.png" alt="" loading="lazy">
   <span class="body"><strong>Forest edge</strong><span>Scatter a forest edge on a hillside in Blender with the Scatter &amp; Biomes pack: Poisson-disk points, slope, altitude and path rules, glades of noise, varied instances, biome layers that keep off one another, level of detail and view-frustum culling, in .bn.</span><span class="count">7 steps</span></span>

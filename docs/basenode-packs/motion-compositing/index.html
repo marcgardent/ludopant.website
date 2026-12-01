@@ -52,18 +52,18 @@
 <p>A module is a <code>.bn</code> file of node groups. Once the pack is installed, a graph calls it with <code>use</code>, and Blender builds its groups.</p>
 <table>
 <tr><th>Module</th><th>What it gives</th></tr>
-<tr><td><code>stylize</code></td><td>Compositor stylize effects of motion design: posterize in exact levels, halftone and colour halftone dot screens whose dots cover the luma and keep the alpha, scanlines, chroma offset, a video tape look (row jitter, chroma shift, noise, lines), seeded glitch blocks, a neon outline along a matte, a vignette and a lateral chromatic aberration</td></tr>
-<tr><td><code>transitions</code></td><td>Compositor transitions driven by a 0..1 progress or the scene's frame: linear, radial, clock and iris wipes whose hard edge covers exactly progress of the image, at any angle and all around, a wipe by a gradient map, cross dissolve, dissolve by seeded noise cells, dip to a colour, push right, left, up or down</td></tr>
+<tr id="stylize"><td><code>stylize</code></td><td>Compositor stylize effects of motion design: posterize in exact levels, halftone and colour halftone dot screens whose dots cover the luma and keep the alpha, scanlines, chroma offset, a video tape look (row jitter, chroma shift, noise, lines), seeded glitch blocks, a neon outline along a matte, a vignette and a lateral chromatic aberration<br><span class="mods">Used in <a href="../tutorials/promo-cut.html">The promo cut</a> (<code>posterize</code>, <code>halftone</code>, <code>scanlines</code>, <code>vhs</code>, <code>glitch blocks</code>, <code>neon outline</code>, <code>vignette</code>, <code>chromatic aberration</code>)</span></td></tr>
+<tr id="transitions"><td><code>transitions</code></td><td>Compositor transitions driven by a 0..1 progress or the scene's frame: linear, radial, clock and iris wipes whose hard edge covers exactly progress of the image, at any angle and all around, a wipe by a gradient map, cross dissolve, dissolve by seeded noise cells, dip to a colour, push right, left, up or down<br><span class="mods">Used in <a href="../tutorials/promo-cut.html">The promo cut</a> (<code>frame progress</code>, <code>linear wipe</code>, <code>radial wipe</code>, <code>clock wipe</code>, <code>iris wipe</code>, <code>dissolve</code>, <code>noise dissolve</code>, <code>dip to color</code>, <code>push</code>)</span></td></tr>
 </table>
 
 <h2>Free in Base Node, and what the pack adds</h2>
-<p>Free and open source, on <a href="https://blender.basenode.ludopant.com/">the Base Node site</a>: the language, the Blender add-on, the formatter and parsers, and the free modules of the standard library. The pack's modules build on the free modules <code>grade</code>, <code>merge</code>, <code>qc</code>. The pack adds the modules above, their showcase files and this tutorial.</p>
+<p>Free and open source, on <a href="https://blender.basenode.ludopant.com/">the Base Node site</a>: the language, the Blender add-on, the formatter and parsers, and the free modules of the standard library. The pack's modules build on the free modules <code>grade</code>, <code>merge</code>, <code>qc</code>. The pack adds the modules above, their showcase files and its tutorials.</p>
 <table>
 <tr><th>Capability</th><th>Blender's own nodes</th><th>With the pack</th></tr>
 <tr><td>Transitions, wipes, stylize effects</td><td>Partial — Compositor effect strips in the sequencer since 5.2, no set of transitions</td><td>Covered<br><span class="mods"><code>transitions</code> <code>stylize</code></span></td></tr>
 </table>
 
-<h2>Tutorial</h2>
+<h2 id="tutorials">Tutorial</h2>
 <a class="tuto-card" href="../tutorials/promo-cut.html">
   <img src="../tutorials/img/promo-cut-step8.webp" alt="" loading="lazy">
   <span class="body"><strong>The promo cut</strong><span>Cut three renders into a looping promo in Blender's compositor: wipes, dissolves and a push on the timeline, then a print look, a video tape, glitches, a neon title and a lens, one step at a time in .bn.</span><span class="count">8 steps</span></span>

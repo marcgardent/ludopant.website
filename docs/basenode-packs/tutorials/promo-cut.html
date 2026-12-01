@@ -36,12 +36,13 @@
 
 <main class="doc packs tuto">
 <div class="wrap">
-<p class="crumb"><a href="../../#products">Products</a> › <a href="../">BaseNode Packs</a> › <a href="../motion-compositing/">Motion Compositing</a> › Tutorial: The promo cut</p>
+<p class="crumb"><a href="../../#products">Products</a> › <a href="../">BaseNode Packs</a> › <a href="../tutorials/">Tutorials</a> › The promo cut</p>
 <h1>The promo cut</h1>
     <p class="lead">
       Three stills, rendered once: a product on a podium, golden hills, a title. Four seconds later they are a promo that loops: pushed, printed, wiped, glitched, lit in neon.
       All of it happens in the compositor, on the timeline. No 3D scene is rendered again, and every cut is a line of text you can retime.
     </p>
+    <p class="uses">Modules: <a class="tag" href="https://blender.basenode.ludopant.com/reference/stdlib/grade/" title="grade, exposure stops">grade</a> <a class="tag" href="https://blender.basenode.ludopant.com/reference/stdlib/mask2d/" title="circle mask">mask2d</a> <a class="tag" href="https://blender.basenode.ludopant.com/reference/stdlib/merge/" title="alpha of, keymix, over">merge</a> <a class="tag" href="../motion-compositing/#stylize" title="posterize, halftone, scanlines, vhs, glitch blocks, neon outline, vignette, chromatic aberration">stylize</a> <a class="tag" href="../motion-compositing/#transitions" title="frame progress, linear wipe, radial wipe, clock wipe, iris wipe, dissolve, noise dissolve, dip to color, push">transitions</a></p>
     <figure>
       <img src="img/promo-cut-step8.webp" width="640" height="427" alt="A looping promo: an orange orb on a podium between neon rings is pushed out by golden hills in a comic print, which a wipe develops; an iris opens on the glossy title SUMMER DROP, whose neon outline flickers on; a dip through magenta brings back the podium; glitch blocks tear the frame at the cuts">
       <figcaption>Where we are going: three renders, one compositor graph, 96 frames that loop.</figcaption>

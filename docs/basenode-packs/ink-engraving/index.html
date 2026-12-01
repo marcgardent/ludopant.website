@@ -52,13 +52,13 @@
 <p>A module is a <code>.bn</code> file of node groups. Once the pack is installed, a graph calls it with <code>use</code>, and Blender builds its groups.</p>
 <table>
 <tr><th>Module</th><th>What it gives</th></tr>
-<tr><td><code>deform2d</code></td><td>Frenet-Serret 2D moving frames, flow along curve deformation, ribbon outlines, and parametric arrowheads</td></tr>
-<tr><td><code>hachures2d</code></td><td>Engraving cross-hatching, guilloché security patterns, screentone halftone dots, and Lehmann slope hachures</td></tr>
-<tr><td><code>ink2d</code></td><td>Living ink, organic stroke dynamics, taper, wobble, bleed, and artistic drawing</td></tr>
+<tr id="deform2d"><td><code>deform2d</code></td><td>Frenet-Serret 2D moving frames, flow along curve deformation, ribbon outlines, and parametric arrowheads<br><span class="mods">Used in <a href="../tutorials/engraved-map.html">Engraved map</a> (<code>flow along curve</code>, <code>ribbon outline</code>, <code>arrow head</code>)</span></td></tr>
+<tr id="hachures2d"><td><code>hachures2d</code></td><td>Engraving cross-hatching, guilloché security patterns, screentone halftone dots, and Lehmann slope hachures<br><span class="mods">Used in <a href="../tutorials/engraved-map.html">Engraved map</a> (<code>hatch cross</code>, <code>guilloche</code>, <code>lehmann hachures</code>)</span></td></tr>
+<tr id="ink2d"><td><code>ink2d</code></td><td>Living ink, organic stroke dynamics, taper, wobble, bleed, and artistic drawing<br><span class="mods">Used in <a href="../tutorials/engraved-map.html">Engraved map</a> (<code>living ink</code>, <code>write on</code>, <code>ink bleed</code>, <code>ink wobble</code>, <code>taper ends</code>)</span></td></tr>
 </table>
 
 <h2>Free in Base Node, and what the pack adds</h2>
-<p>Free and open source, on <a href="https://blender.basenode.ludopant.com/">the Base Node site</a>: the language, the Blender add-on, the formatter and parsers, and the free modules of the standard library. The pack's modules build on the free module <code>math</code>. The pack adds the modules above, their showcase files and this tutorial.</p>
+<p>Free and open source, on <a href="https://blender.basenode.ludopant.com/">the Base Node site</a>: the language, the Blender add-on, the formatter and parsers, and the free modules of the standard library. The pack's modules build on the free module <code>math</code>. The pack adds the modules above, their showcase files and its tutorials.</p>
 <table>
 <tr><th>Capability</th><th>Blender's own nodes</th><th>With the pack</th></tr>
 <tr><td>2D curves: fillets, deformation, planar maps</td><td>Partial</td><td>Covered<br><span class="mods"><code>deform2d</code></span></td></tr>
@@ -66,7 +66,7 @@
 <tr><td>Living ink, Grease Pencil v3 strokes</td><td>Partial</td><td>Covered<br><span class="mods"><code>ink2d</code></span></td></tr>
 </table>
 
-<h2>Tutorial</h2>
+<h2 id="tutorials">Tutorial</h2>
 <a class="tuto-card" href="../tutorials/engraved-map.html">
   <img src="../tutorials/img/engraved-map-step7.png" alt="" loading="lazy">
   <span class="body"><strong>Engraved map</strong><span>Draw an old engraved relief map of a small valley in Blender, step by step: contour lines, Lehmann hachures, cross-hatching, a guilloché border and living ink, as Grease Pencil strokes, in .bn.</span><span class="count">7 steps</span></span>

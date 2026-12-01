@@ -1,0 +1,1159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ink kick — Toon &amp; Anime tutorial — Ludopant</title>
+<meta name="description" content="A high kick drawn in ink, in Blender 5.3 and EEVEE, written in .bn with the Toon &amp; Anime pack: hatching that sticks to an animated character, redrawn by hand, a trail, focus lines, an impact frame, in colour and in black and white.">
+<link rel="canonical" href="https://ludopant.com/basenode-packs/tutorials/ink-kick.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ludopant">
+<meta property="og:title" content="Ink kick — Toon &amp; Anime tutorial — Ludopant">
+<meta property="og:description" content="A high kick drawn in ink, in Blender 5.3 and EEVEE, written in .bn with the Toon &amp; Anime pack: hatching that sticks to an animated character, redrawn by hand, a trail, focus lines, an impact frame, in colour and in black and white.">
+<meta property="og:url" content="https://ludopant.com/basenode-packs/tutorials/ink-kick.html">
+<meta property="og:image" content="https://ludopant.com/basenode-packs/tutorials/img/ink-kick.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../logo/ludopant.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../packs.css">
+<script type="module" src="https://blender.basenode.ludopant.com/view/bn-view.js"></script>
+<script type="module" src="https://blender.basenode.ludopant.com/view/bn-file.js"></script>
+</head>
+<body>
+<!-- Written by studio/ludopant.py of base-node-studio from its packs, stdlib and tutorials: edit those, not this file. -->
+
+<header class="top">
+  <div class="wrap">
+    <a href="../../" aria-label="Ludopant, home"><img class="logo" src="../../logo/ludopant.svg" alt="Ludopant"></a>
+    <nav>
+      <a href="../../#products">Products</a>
+      <a href="../../#studio">Studio</a>
+      <a href="../../#contact">Contact</a>
+      <a class="lang" href="../../fr/" hreflang="fr" lang="fr">FR</a>
+    </nav>
+  </div>
+</header>
+
+<main class="doc packs tuto">
+<div class="wrap">
+<p class="crumb"><a href="../../#products">Products</a> › <a href="../">BaseNode Packs</a> › <a href="../tutorials/">Tutorials</a> › Ink kick</p>
+<h1>Ink kick</h1>
+    <p class="lead">
+      An animated character drawn the way a manga draws a fight: the shadow becomes hatching that turns round the limbs, a hand draws it again twelve times a second, and the kick gets its trail, its star, its rays and its impact frame. First in colour, then in black and white, with the same files.
+    </p>
+    <p class="uses">Modules: <a class="tag" href="../toon-anime/#hatching3d" title="hatch mask, screentone mask, light darkness, light hatch angle, hatching">hatching3d</a> <a class="tag" href="../toon-anime/#inklines" title="ink sky, inked">inklines</a> <a class="tag" href="../toon-anime/#outline3d" title="camera position, hull outline, hull surface">outline3d</a> <a class="tag" href="../toon-anime/#paint_finish" title="paper, edge darkening, anime diffusion">paint_finish</a> <a class="tag" href="../toon-anime/#speed_lines" title="speed lines mesh, focus lines, facing camera">speed_lines</a> <a class="tag" href="https://blender.basenode.ludopant.com/reference/stdlib/toon/" title="light setting, light threshold, light band, light colour">toon</a></p>
+    <figure>
+      <img src="img/ink-kick.webp" width="800" height="450" alt="A cyan mannequin throws a high kick: a blue trail follows the foot, then the picture flashes in two inks and a star bursts on red rays">
+      <figcaption>Where we are going. Seven steps, on an animation of your own. The picture flashes once at each impact.</figcaption>
+    </figure>
+
+    <h2 id="before">Before you start</h2>
+    <p>
+      You need four things:
+    </p>
+    <ul>
+      <li><strong>Blender 5.3</strong>, with <strong>EEVEE</strong>: the hatching is built on the lighting nodes that are new in 5.3, and Cycles does not run them.</li>
+      <li>The <a href="https://blender.basenode.ludopant.com/#blender">Base Node add-on</a>, version 1.0.0 or later.</li>
+      <li>The <a href="../toon-anime/"><strong>Toon &amp; Anime</strong></a> pack, sold by the author of Base Node apart from the open source project. The steps on this page are free to read, copy and change; the modules they call are not.</li>
+      <li><strong>A rigged character and an animation</strong>, yours. The one on this page is <em>Rigged Human Mannequin man (Rigify)</em> by Fasolka 3D, from <a href="https://www.blenderkit.com/">BlenderKit</a>, whose license (Royalty Free) does not let us share the file; the kick was animated by hand by Marc Gardent. Any character will do.</li>
+    </ul>
+    <table>
+      <tr><th>Module</th><th>Pack</th><th>What it gives</th></tr>
+      <tr><td><code>hatching3d</code></td><td>Toon &amp; Anime</td><td>The light as a density of ink: hatching, screentone.</td></tr>
+      <tr><td><code>outline3d</code></td><td>Toon &amp; Anime</td><td>The outline, as an inverted hull.</td></tr>
+      <tr><td><code>speed_lines</code></td><td>Toon &amp; Anime</td><td>The tubes of the trail and the focus lines.</td></tr>
+      <tr><td><code>inklines</code></td><td>Toon &amp; Anime</td><td>Ink drawn from the depth pass, in the compositor.</td></tr>
+      <tr><td><code>paint_finish</code></td><td>Toon &amp; Anime</td><td>Pigment at the edges, the glow of anime frames, paper.</td></tr>
+      <tr><td><code>toon</code></td><td>free, in the add-on</td><td>The settings a light carries: <code>toon_threshold</code>, <code>toon_intensity</code>, <code>toon_rim</code>.</td></tr>
+    </table>
+    <p>
+      The scene: a floor, a camera, and two suns. The <strong>key</strong> comes from the front, above. The <strong>rim</strong> comes from behind, and carries a custom property (<em>Object Properties</em>, <em>Custom Properties</em>, <em>New</em>): <code>toon_rim</code> at <code>1.0</code>. Hide the rim until step 2. Set the viewport to <em>Rendered</em>, the <em>View Transform</em> to <em>Standard</em> (<em>Render Properties</em>, <em>Color Management</em>), and turn <em>Motion Blur</em> off: it would smear the lines.
+    </p>
+
+    <h2 id="step-1"><span class="n">1.</span> The shadow becomes ink</h2>
+    <p>
+      Drag the file onto Blender and keep <em>Import into the .blend</em>. In the material of the character, <em>Add</em>, <em>Group</em>, <code>fighter</code>: its output goes to the Material Output, its <code>color</code> takes the colour, or the texture, you already have.
+    </p>
+    <p class="file">step1_hatch.bn: <code>fighter</code></p>
+    <bn-view graph="fighter" height="480"><script type="text/bn">
+// @module ink_kick_step1
+// @title Ink kick, step 1: the shadow becomes ink
+// @author Base Node tutorials
+// @license MIT OR Apache-2.0
+// @target blender@5.3
+// @offer groups
+
+use hatching3d
+
+shader graph fighter(
+    color: Color = (0.0, 0.8, 0.6, 1.0),
+    shadow: Color = (0.03, 0.07, 0.2, 1.0),
+    spacing: Float = 0.012 in 0.0001..,
+    angle: Float = 45.0
+) -> Shader {
+  "The colour hatched: lines of color times shadow, thicker as the light leaves, then crossed"
+  ink = Mix[RGBA, MULTIPLY](factor: 1.0, a: color, b: shadow)
+  return hatching(
+    paper: color,
+    ink: ink,
+    spacing: spacing,
+    angle: angle,
+    cross_at: 0.5,
+    depth: 0.88,
+    clean: 0.25,
+    aspect: 1.333,
+    softness: 0.15)
+}
+</script></bn-view>
+    <ol class="steps">
+      <li><strong>A light is a density.</strong> <code>hatching</code> asks each light how dark it leaves the point, and covers as much of it with ink: thin lines, then thick ones, then a second set across the first past <code>cross_at</code>.</li>
+      <li><strong>Paper and ink.</strong> The paper is the colour of the character, the ink that colour times <code>shadow</code>. A black of the texture stays black.</li>
+      <li><strong>Not quite solid.</strong> <code>depth</code> at 0.88 leaves light between the lines of the darkest shadow; <code>clean</code> at 0.25 keeps what is nearly lit free of lines.</li>
+    </ol>
+    <figure>
+      <img src="img/ink-kick-step1.png" width="1000" height="750" loading="lazy" alt="The mannequin in cyan, its shadow in straight dark blue lines at 45 degrees">
+      <figcaption>Step 1. The lines are laid on the frame: play the animation and they stay still while the body slides under them.</figcaption>
+    </figure>
+    <p class="try"><strong>Try:</strong> set <code>angle</code> to <code>0.0</code>: level lines read as a print rather than a drawing.</p>
+
+    <h2 id="step-2"><span class="n">2.</span> Lines that stick to the body</h2>
+    <p>
+      Hatching on the frame slides on whatever moves. Show the rim again, remove the group <code>fighter</code> of step 1, then drag this file onto the <strong>character</strong> and keep <em>Add as Modifier</em>: <code>rest_pose</code> joins its modifiers. Move it <strong>above the Armature</strong> (and under the Mirror, if there is one). In the material, use the new <code>fighter</code>.
+    </p>
+    <p class="file">step2_body.bn: <code>rest_pose</code>, <code>on_the_body</code>, <code>fighter</code></p>
+    <bn-view graph="rest_pose" height="480"><script type="text/bn">
+// @module ink_kick_step2
+// @title Ink kick, step 2: lines that stick to the body
+// @author Base Node tutorials
+// @license MIT OR Apache-2.0
+// @target blender@5.3
+// @offer groups, modifier
+// @modifier rest_pose
+
+use hatching3d
+use toon
+
+geometry graph rest_pose(body: Geometry) -> Geometry {
+  "Where each point stands in the rest pose, stored before the armature moves it"
+  return StoreNamedAttribute[FLOAT_VECTOR](body, name: "rest", value: Position())
+}
+
+shader graph on_the_body() -> Vector {
+  "The rest pose sliced aslant: its depth leans the lines, so that they turn round each limb"
+  r = Attribute[GEOMETRY, attribute_name: "rest"]().vector
+  return CombineXYZ(x: r.x + r.y * 0.45, y: r.z + r.y * 0.45)
+}
+
+shader graph fighter(
+    color: Color = (0.0, 0.8, 0.6, 1.0),
+    shadow: Color = (0.03, 0.07, 0.2, 1.0),
+    spacing: Float = 0.026 in 0.0001..,
+    angle: Float = 45.0,
+    rim_gain: Float = 1.0 in 0.0..
+) -> Shader {
+  "The colour hatched on the body, light by light. A light with toon_rim is not hatched: a hard edge, in its own colour"
+  p = on_the_body()
+  mask = hatch_mask(light_darkness(0.25, 0.88), p, light_hatch_angle(angle), spacing, 0.5, 0.15)
+  clear = 1.0 - mask
+  setting = Attribute[LIGHT, attribute_name: "toon_rim"]()
+  rim = light_setting(setting.factor, setting.alpha, 0.0)
+  edge = light_band(light_threshold(0.12), 0.02) * rim_gain
+  tint = light_colour(1.0)
+  black = (0.0, 0.0, 0.0, 1.0)
+  lit = Mix[RGBA, MULTIPLY](
+    factor: 1.0,
+    a: tint,
+    b: CombineColor(red: clear, green: clear, blue: clear))
+  back = Mix[RGBA, MULTIPLY](
+    factor: 1.0,
+    a: tint,
+    b: CombineColor(red: edge, green: edge, blue: edge))
+  ink = Mix[RGBA, MULTIPLY](factor: 1.0, a: color, b: shadow)
+  lights = LightAccumulation(
+    diffuse_light: Mix[RGBA](factor: rim, a: lit, b: black),
+    diffuse_color: Mix[RGBA, SUBTRACT](factor: 1.0, a: color, b: ink),
+    glossy_light: Mix[RGBA](factor: rim, a: black, b: back))
+  return AddShader(a: lights, b: Emission(color: ink))
+}
+</script></bn-view>
+    <ol class="steps">
+      <li><strong>Before the armature.</strong> At that place in the stack, a point is still where it is in the rest pose. <code>rest</code> stores it, and the armature carries it along without changing it.</li>
+      <li><strong>Round the limbs.</strong> <code>on_the_body</code> looks at the rest pose from the front and leans it by its depth. A flat cut through an arm is a ring: the lines turn round the volume, as an engraver would have them.</li>
+      <li><strong>One light at a time.</strong> <code>hatch_mask</code>, <code>light_darkness</code> and <code>light_hatch_angle</code> are what <code>hatching</code> is made of. Taken apart, they leave room for the rim: a light with <code>toon_rim</code> draws no hatching, but a hard edge in its own colour.</li>
+      <li><strong>In metres.</strong> <code>spacing</code> is now a distance on the body, 26 mm here: set it to the size of your character.</li>
+    </ol>
+    <figure>
+      <img src="img/ink-kick-step2.png" width="1000" height="750" loading="lazy" alt="The same pose: the lines curve round the thighs and the arms, a pale hard rim on the back">
+      <figcaption>Step 2. The lines turn round the limbs, and travel with them.</figcaption>
+    </figure>
+    <p class="try"><strong>Try:</strong> move <code>rest_pose</code> under the Armature: the lines swim again.</p>
+
+    <h2 id="step-3"><span class="n">3.</span> Redrawn by hand</h2>
+    <p>
+      A line that sticks perfectly looks printed on the body. Replace the modifier and the group by those of this file.
+    </p>
+    <p class="file">step3_hand.bn: <code>by_hand</code>, <code>rest_pose</code>, <code>on_the_body</code>, <code>fighter</code></p>
+    <bn-view graph="by_hand" height="480"><script type="text/bn">
+// @module ink_kick_step3
+// @title Ink kick, step 3: redrawn by hand
+// @author Base Node tutorials
+// @license MIT OR Apache-2.0
+// @target blender@5.3
+// @offer groups, modifier
+// @modifier rest_pose
+
+use hatching3d
+use toon
+
+geometry graph rest_pose(body: Geometry, hold: Float = 5.0 in 1.0..) -> Geometry {
+  "The rest pose of each point, and the number of the drawing: a new one every hold frames"
+  return body
+    |> StoreNamedAttribute[FLOAT_VECTOR](name: "rest", value: Position())
+    |> StoreNamedAttribute[FLOAT](name: "drawing", value: floor(SceneTime().frame / hold))
+}
+
+shader graph on_the_body() -> Vector {
+  "The rest pose sliced aslant: its depth leans the lines, so that they turn round each limb"
+  r = Attribute[GEOMETRY, attribute_name: "rest"]().vector
+  return CombineXYZ(x: r.x + r.y * 0.45, y: r.z + r.y * 0.45)
+}
+
+shader graph by_hand(wobble: Float = 0.0035 in 0.0..) -> Vector {
+  "The coordinate moved by a noise that changes at each drawing: an unsteady hand"
+  r = Attribute[GEOMETRY, attribute_name: "rest"]().vector
+  drawing = Attribute[GEOMETRY, attribute_name: "drawing"]().factor
+  n = NoiseTexture["4D"](vector: r, w: drawing * 7.3, scale: 5.0, detail: 1.0).color
+  return on_the_body() + (n - (0.5, 0.5, 0.5)) * (wobble * 4.0)
+}
+
+shader graph fighter(
+    color: Color = (0.0, 0.8, 0.6, 1.0),
+    shadow: Color = (0.03, 0.07, 0.2, 1.0),
+    spacing: Float = 0.026 in 0.0001..,
+    angle: Float = 45.0,
+    rim_gain: Float = 1.0 in 0.0..,
+    wobble: Float = 0.0035 in 0.0..
+) -> Shader {
+  "The colour hatched on the body, light by light. A light with toon_rim is not hatched: a hard edge, in its own colour"
+  p = by_hand(wobble)
+  mask = hatch_mask(light_darkness(0.25, 0.88), p, light_hatch_angle(angle), spacing, 0.5, 0.15)
+  clear = 1.0 - mask
+  setting = Attribute[LIGHT, attribute_name: "toon_rim"]()
+  rim = light_setting(setting.factor, setting.alpha, 0.0)
+  edge = light_band(light_threshold(0.12), 0.02) * rim_gain
+  tint = light_colour(1.0)
+  black = (0.0, 0.0, 0.0, 1.0)
+  lit = Mix[RGBA, MULTIPLY](
+    factor: 1.0,
+    a: tint,
+    b: CombineColor(red: clear, green: clear, blue: clear))
+  back = Mix[RGBA, MULTIPLY](
+    factor: 1.0,
+    a: tint,
+    b: CombineColor(red: edge, green: edge, blue: edge))
+  ink = Mix[RGBA, MULTIPLY](factor: 1.0, a: color, b: shadow)
+  lights = LightAccumulation(
+    diffuse_light: Mix[RGBA](factor: rim, a: lit, b: black),
+    diffuse_color: Mix[RGBA, SUBTRACT](factor: 1.0, a: color, b: ink),
+    glossy_light: Mix[RGBA](factor: rim, a: black, b: back))
+  return AddShader(a: lights, b: Emission(color: ink))
+}
+</script></bn-view>
+    <ol class="steps">
+      <li><strong>A number per drawing.</strong> <code>rest_pose</code> also stores the frame over <code>hold</code>, rounded down: at 60 frames a second, a new drawing every 5 frames is 12 a second. For 24 frames a second, set <code>hold</code> to <code>2.0</code>.</li>
+      <li><strong>An unsteady hand.</strong> <code>by_hand</code> moves the coordinate by a noise whose fourth dimension is that number: it holds for a drawing, then jumps.</li>
+    </ol>
+    <figure>
+      <img src="img/ink-kick-step3.png" width="996" height="725" loading="lazy" alt="Three close-ups of the back and thighs, the wavering of the lines different in each">
+      <figcaption>Step 3. Three drawings in a row: the lines follow the body, their wavering changes.</figcaption>
+    </figure>
+    <p class="try"><strong>Try:</strong> set <code>wobble</code> to <code>0.02</code> on the group, for a nervous sketch.</p>
+
+    <h2 id="step-4"><span class="n">4.</span> An outline</h2>
+    <p>
+      Drag the file onto the character and keep <em>Add as Modifier</em>. This one goes <strong>last</strong>, after the Armature and the Subdivision.
+    </p>
+    <p class="file">step4_outline.bn: <code>outlined</code>, <code>Contour</code></p>
+    <bn-view graph="outlined" height="480"><script type="text/bn">
+// @module ink_kick_step4
+// @title Ink kick, step 4: an outline
+// @author Base Node tutorials
+// @license MIT OR Apache-2.0
+// @target blender@5.3
+// @offer groups, modifier
+// @modifier outlined
+
+use outline3d
+
+shader(material: true) graph Contour() -> (surface: Shader) {
+  "Ink on the faces turned toward the camera, nothing on the others"
+  return (surface: hull_surface((0.0, 0.0, 0.0, 1.0)))
+}
+
+geometry graph outlined(
+    body: Geometry,
+    width: Float(subtype: DISTANCE) = 0.016 in 0.0..,
+    distance: Float(subtype: DISTANCE) = 6.0 in 0.01..
+) -> Geometry {
+  "The body and its inverted hull, thinner in the hollows, as wide on screen wherever the camera goes"
+  eye = camera_position()
+  hull = hull_outline(
+    body,
+    material: Contour,
+    width: width,
+    camera: eye,
+    distance: distance,
+    crease: 0.6)
+  return JoinGeometry(body, hull)
+}
+</script></bn-view>
+    <ol class="steps">
+      <li><strong>An inverted hull.</strong> <code>hull_outline</code> adds a copy of the body, swollen and turned inside out; <code>hull_surface</code> hides the faces it turns toward us. What sticks out is the line.</li>
+      <li><strong>A line that thins.</strong> <code>crease</code> thins it in the hollows: folds stay fine, silhouettes thick. <code>camera_position</code> keeps its width on screen while the camera moves.</li>
+    </ol>
+    <figure>
+      <img src="img/ink-kick-step4.png" width="1000" height="750" loading="lazy" alt="The mannequin with a thick black outline">
+      <figcaption>Step 4. Colour, hatching, rim and outline: the drawing is done. The rest is the fight.</figcaption>
+    </figure>
+
+    <h2 id="step-5"><span class="n">5.</span> The trail and the focus lines</h2>
+    <p>
+      Two objects to prepare:
+    </p>
+    <ul>
+      <li><strong>Kick path</strong>: a curve along the way of the foot, from the frame it leaves to the frame it lands. Draw it in the air, over the animation; hide it in renders.</li>
+      <li><strong>Impact</strong>: an Empty where the foot lands. Parent it to the toe (<em>Ctrl+P</em>, <em>Bone</em>) to have it follow.</li>
+    </ul>
+    <p>
+      Drag the file onto empty space and keep <em>Instantiate the Example</em>: an object carries <code>trail</code>. Give it <code>path</code>. Add a second object, any mesh, with a <em>Geometry Nodes</em> modifier on <code>focus</code>; give it <code>camera</code> and <code>impact</code>.
+    </p>
+    <p class="file">step5_motion.bn: <code>trail</code>, <code>strands</code>, <code>focus</code>, <code>Edge</code>, <code>Core</code>, <code>Focus</code></p>
+    <bn-view graph="trail" height="480"><script type="text/bn">
+// @module ink_kick_step5
+// @title Ink kick, step 5: the trail and the focus lines
+// @author Base Node tutorials
+// @license MIT OR Apache-2.0
+// @target blender@5.3
+// @offer groups, example
+// @example trail
+
+use outline3d (camera_position)
+use speed_lines
+
+shader(material: true) graph Edge() -> (surface: Shader) {
+  "The colour of the trail"
+  return (surface: Emission(color: (0.0, 0.5, 0.75, 1.0)))
+}
+
+shader(material: true) graph Core() -> (surface: Shader) {
+  "The light at its heart"
+  return (surface: Emission(color: (0.95, 1.0, 0.95, 1.0)))
+}
+
+shader(material: true) graph Focus() -> (surface: Shader) {
+  "The focus lines"
+  return (surface: Emission(color: (0.9, 0.85, 0.75, 1.0)))
+}
+
+geometry graph strands(
+    arc: Geometry,
+    head: Float,
+    tail: Float,
+    amount: Int,
+    spread: Float(subtype: DISTANCE),
+    radius: Float(subtype: DISTANCE),
+    seed: Int,
+    material: Material
+) -> Geometry {
+  "Copies of the arc between tail and head, each shifted, started and thickened at random: thick behind the foot, thin at the end"
+  copies = DuplicateElements[SPLINE](arc, amount: amount)
+  i = copies.duplicate_index
+  off = RandomValue[FLOAT_VECTOR](min: (-1.0, -1.0, -1.0), max: (1.0, 1.0, 1.0), id: i, seed: seed)
+  start = tail + (head - tail) * RandomValue(min: 0.0, max: 0.6, id: i, seed: seed + 1)
+  thick = RandomValue(min: 0.25, max: 1.0, id: i, seed: seed + 2)
+  x = (SplineParameter().factor - start) / max(head - start, 0.001)
+  size = x * min((1.0 - x) * 12.0, 1.0)
+  // A trail that closes thins down with its length, and leaves no crumbs at the foot
+  thin = min(max((head - tail) / 0.3, 0.0), 1.0)
+  return copies.geometry
+    |> SetPosition(offset: off * (spread * thin))
+    |> SetCurveRadius(radius: max(size, 0.0) * thick * radius * thin)
+    |> DeleteGeometry[POINT](selection: x < 0.0 or x > 1.0)
+    |> speed_lines_mesh(material: material)
+}
+
+geometry graph trail(
+    path: Object,
+    head: Float = 1.0 in 0.0..1.0,
+    tail: Float = 0.0 in 0.0..1.0,
+    hold: Float = 6.0 in 1.0..
+) -> Geometry {
+  "The way of the foot, from tail to head: a wide edge, and a core in front of it"
+  arc = ObjectInfo[RELATIVE](object: path).geometry
+    |> ResampleCurve(count: 80)
+  seed = FloatToInteger[FLOOR](float: SceneTime().frame / hold)
+  front = SetPosition(arc, offset: normalize(camera_position() - Position()) * 0.12)
+  return JoinGeometry(
+    strands(arc, head, tail, 12, 0.055, 0.05, seed, Edge),
+    strands(front, head, tail, 8, 0.05, 0.02, seed, Core))
+}
+
+geometry graph focus(
+    camera: Object,
+    impact: Object,
+    inner: Float(subtype: DISTANCE) = 0.25 in 0.0..,
+    hold: Float = 3.0 in 1.0..
+) -> Geometry {
+  "Focus lines one metre in front of the camera, halfway to the point where the impact is seen"
+  eye = ObjectInfo[RELATIVE](object: camera)
+  hit = ObjectInfo[RELATIVE](object: impact).location
+  seen = RotateVector(vector: hit - eye.location, rotation: InvertRotation(rotation: eye.rotation))
+  shift = CombineXYZ(x: seen.x / -seen.z, y: seen.y / -seen.z) * 0.55
+  plane = facing_camera(camera: camera, distance: 1.0, shift: shift)
+  return focus_lines(
+      center: plane.center,
+      normal: plane.normal,
+      count: 230,
+      inner_radius: inner,
+      outer_radius: 1.1,
+      length_random: 0.45,
+      width: 0.55,
+      redraws: 60,
+      phase: fract(floor(SceneTime().frame / hold) / 20.0))
+    |> SetMaterial(material: Focus)
+}
+</script></bn-view>
+    <p>
+      Then the keys. Our foot leaves at 49 and lands at 63:
+    </p>
+    <table>
+      <tr><th>Input</th><th>Keys</th></tr>
+      <tr><td><code>trail</code>, <code>head</code></td><td>0 to 1 while the foot runs the path, frames 49 to 63. One key every few frames keeps it on the foot.</td></tr>
+      <tr><td><code>trail</code>, <code>tail</code></td><td>0 at 58, 0.99 at 67. The object is shown from 52 to 66.</td></tr>
+      <tr><td><code>focus</code>, <code>inner</code></td><td>0.5 at 55, 0.25 from 60 to 69, 0.65 at 77. The object is shown from 55 to 77.</td></tr>
+    </table>
+    <ol class="steps">
+      <li><strong>Strands.</strong> Copies of the path, each with its shift, its start and its thickness, thick behind the foot. <code>thin</code> closes the trail as its two ends meet, so that it leaves no crumbs.</li>
+      <li><strong>A core in front.</strong> The second bundle, narrower, is pulled 12 cm toward the camera: it shows over the first.</li>
+      <li><strong>Focus lines.</strong> <code>focus_lines</code> draws wedges on a plane one metre in front of the camera, their centre halfway to the place the impact is seen, so that they frame the character too.</li>
+    </ol>
+    <figure>
+      <img src="img/ink-kick-step5.png" width="1280" height="720" loading="lazy" alt="The leg goes up, followed by a blue trail with a white core; pale lines converge from the edges">
+      <figcaption>Step 5. Frame 60, three frames before the impact.</figcaption>
+    </figure>
+    <p class="try"><strong>Try:</strong> set <code>amount</code> of the first bundle to <code>40</code> and its <code>radius</code> to <code>0.02</code>: the brush becomes hair.</p>
+
+    <h2 id="step-6"><span class="n">6.</span> The star and the sky</h2>
+    <p>
+      Drag the file onto empty space and keep <em>Instantiate the Example</em>: <code>star</code>. A second object carries <code>sky</code>. Both take <code>camera</code> and <code>impact</code>. On the materials <code>Star</code>, <code>Sky</code> and <code>Focus</code>, set <em>Material Properties</em>, <em>Settings</em>, <em>Render Method</em> to <strong>Blended</strong>: a glossy floor does not mirror them, and step 7 does not ink them. Untick <em>Object Properties</em>, <em>Visibility</em>, <em>Shadow</em> on the objects of steps 5 and 6.
+    </p>
+    <p class="file">step6_impact.bn: <code>star</code>, <code>sky</code>, <code>layer</code>, <code>Star</code>, <code>Sky</code></p>
+    <bn-view graph="star" height="480"><script type="text/bn">
+// @module ink_kick_step6
+// @title Ink kick, step 6: the star and the sky
+// @author Base Node tutorials
+// @license MIT OR Apache-2.0
+// @target blender@5.3
+// @offer groups, example
+// @example star
+
+use hatching3d (screentone_mask)
+
+shader(material: true) graph Star() -> (surface: Shader) {
+  "The star, flat, in the colour its layer carries"
+  return (surface: Emission(color: Attribute[attribute_name: "color"]().color))
+}
+
+geometry graph layer(
+    size: Float(subtype: DISTANCE),
+    color: Color,
+    depth: Float(subtype: DISTANCE),
+    points: Int,
+    seed: Int
+) -> Geometry {
+  "One ragged star: a long point, a short one, none quite where it should be"
+  i = Index()
+  long = fract(i * 0.5) < 0.25
+  far = RandomValue(min: 0.55, max: 1.0, seed: seed)
+  near = RandomValue(min: 0.22, max: 0.36, seed: seed + 1)
+  a = (i + RandomValue(min: -0.3, max: 0.3, seed: seed + 2)) * 3.1415927 / points
+  return MeshCircle[NGON](vertices: points * 2, radius: 1.0)
+    |> SetPosition(
+      position: CombineXYZ(x: cos(a), y: sin(a)) * ((long ? far : near) * size)
+        + CombineXYZ(z: depth))
+    |> StoreNamedAttribute[FLOAT_COLOR](name: "color", value: color)
+}
+
+geometry graph star(
+    camera: Object,
+    impact: Object,
+    size: Float(subtype: DISTANCE) = 0.6 in 0.0..,
+    edge: Color = (0.02, 0.0, 0.02, 1.0),
+    middle: Color = (1.0, 0.28, 0.03, 1.0),
+    heart: Color = (1.0, 0.95, 0.7, 1.0),
+    hold: Float = 3.0 in 1.0..
+) -> Geometry {
+  "The impact, half a metre behind the foot as the camera sees it, drawn again every hold frames"
+  eye = ObjectInfo[RELATIVE](object: camera)
+  hit = ObjectInfo[RELATIVE](object: impact).location
+  seed = FloatToInteger[FLOOR](float: SceneTime().frame / hold) * 5
+  return JoinGeometry(
+      layer(size * 1.12, edge, 0.0, 13, seed),
+      layer(size, middle, 0.03, 13, seed),
+      layer(size * 0.62, heart, 0.06, 13, seed))
+    |> TransformGeometry(
+      translation: hit + normalize(hit - eye.location) * 0.5,
+      rotation: eye.rotation)
+    |> SetMaterial(material: Star)
+}
+
+shader(material: true) graph Sky() -> (surface: Shader) {
+  "A halo of screentone round the point of interest, that bursts into rays"
+  q = Attribute[attribute_name: "sky"]().vector
+  burst = Attribute[attribute_name: "burst"]().factor
+  drawing = Attribute[attribute_name: "drawing"]().factor
+  r = length(q)
+  halo = min(max(1.0 - r * 1.0, 0.0), 1.0) * 0.62
+  dots = screentone_mask(halo, q, 45.0, 0.016, 0.12)
+  way = q / max(r, 0.001)
+  n = NoiseTexture["4D"](
+    vector: way,
+    w: drawing * 3.1,
+    scale: 9.0,
+    detail: 2.0,
+    roughness: 0.7).factor
+  rays = MapRange(value: n + r * 0.08, from_min: 0.52, from_max: 0.535) * burst
+  return (
+    surface: Emission(
+      color: Mix[RGBA](
+        factor: max(dots, rays),
+        a: Attribute[attribute_name: "base"]().color,
+        b: Attribute[attribute_name: "accent"]().color)))
+}
+
+geometry graph sky(
+    camera: Object,
+    impact: Object,
+    burst: Float = 0.0 in 0.0..1.0,
+    distance: Float(subtype: DISTANCE) = 60.0 in 0.1..,
+    base: Color = (0.045, 0.012, 0.03, 1.0),
+    accent: Color = (0.36, 0.035, 0.05, 1.0),
+    hold: Float = 3.0 in 1.0..
+) -> Geometry {
+  "A sheet far behind the scene, facing the camera, its coordinates centred where the impact is seen: 1 is the height of the frame"
+  eye = ObjectInfo[RELATIVE](object: camera)
+  hit = ObjectInfo[RELATIVE](object: impact).location
+  seen = RotateVector(vector: hit - eye.location, rotation: InvertRotation(rotation: eye.rotation))
+  lens = CameraInfo(camera: camera)
+  // The height of a 16:9 frame, one metre ahead
+  high = lens.sensor.x / lens.focal_length * 0.5625
+  center = CombineXYZ(x: seen.x / -seen.z, y: seen.y / -seen.z)
+  size = distance * high * 6.0
+  return Grid(size_x: size, size_y: size, vertices_x: 2, vertices_y: 2).mesh
+    |> StoreNamedAttribute[FLOAT_VECTOR](
+      name: "sky",
+      value: (Position() / distance - center) / high)
+    |> StoreNamedAttribute[FLOAT](name: "burst", value: burst)
+    |> StoreNamedAttribute[FLOAT](name: "drawing", value: floor(SceneTime().frame / hold))
+    |> StoreNamedAttribute[FLOAT_COLOR](name: "base", value: base)
+    |> StoreNamedAttribute[FLOAT_COLOR](name: "accent", value: accent)
+    |> SetPosition(offset: (0.0, 0.0, -1.0) * distance)
+    |> TransformGeometry(translation: eye.location, rotation: eye.rotation)
+    |> SetMaterial(material: Sky)
+}
+</script></bn-view>
+    <table>
+      <tr><th>Input</th><th>Keys</th></tr>
+      <tr><td><code>star</code>, <code>size</code></td><td>0 at 60, 0.62 from 63 to 67, 0 at 74. The object is shown from 61 to 73.</td></tr>
+      <tr><td><code>sky</code>, <code>burst</code></td><td>0 at 58, 1 from 62 to 69, 0 at 77.</td></tr>
+    </table>
+    <ol class="steps">
+      <li><strong>Three layers.</strong> The star is three of them, ink, colour and heart, half a metre behind the foot as the camera sees it. A new one is drawn every 3 frames.</li>
+      <li><strong>A sky that looks at the impact.</strong> <code>sky</code> is a sheet far behind, facing the camera. It stores where each point is seen from the impact, 1 being the height of the frame; the material draws a halo of screentone there, and the rays when <code>burst</code> rises.</li>
+      <li><strong>Colours on the modifier.</strong> <code>base</code>, <code>accent</code>, <code>edge</code>, <code>middle</code>, <code>heart</code>: the looks change there.</li>
+    </ol>
+    <figure>
+      <img src="img/ink-kick-step6.png" width="1280" height="720" loading="lazy" alt="The foot on a white and orange star, red rays bursting from it over halftone dots">
+      <figcaption>Step 6. Frame 67.</figcaption>
+    </figure>
+    <p>
+      In the film above, <code>impact</code> of the sky is another Empty, that slides from the chest to the foot and back: the halo follows the fighter before the kick.
+    </p>
+
+    <h2 id="step-7"><span class="n">7.</span> Ink, paper and the impact frame</h2>
+    <p>
+      In <em>View Layer Properties</em>, <em>Passes</em>, turn on <strong>Z</strong> and <strong>Normal</strong> first: Render Layers has an output for each pass that is on. Then drag the file onto Blender and keep <em>Import into the .blend</em>: <code>ink_kick</code> becomes the compositor of the scene, if it has none yet.
+    </p>
+    <p class="file">step7_finish.bn: <code>ink_kick</code>, <code>finish</code>, <code>impact_frame</code></p>
+    <bn-view graph="ink_kick" height="480"><script type="text/bn">
+// @module ink_kick_step7
+// @title Ink kick, step 7: ink, paper and the impact frame
+// @author Base Node tutorials
+// @license MIT OR Apache-2.0
+// @target blender
+// @offer groups
+
+use inklines
+use paint_finish
+
+compositor graph impact_frame(
+    image: Color,
+    amount: Float = 0.0 in 0.0..1.0,
+    light: Color = (1.0, 0.95, 0.85, 1.0),
+    dark: Color = (0.02, 0.0, 0.01, 1.0),
+    threshold: Float = 0.2
+) -> Color {
+  "The whole picture in two inks: light above the threshold, dark under it"
+  c = SeparateColor(image)
+  l = c.red * 0.25 + c.green * 0.6 + c.blue * 0.15
+  two = Mix[RGBA](
+    factor: MapRange(value: l, from_min: threshold, from_max: threshold + 0.03),
+    a: dark,
+    b: light)
+  return Mix[RGBA](factor: amount, a: image, b: two)
+}
+
+compositor graph finish(
+    image: Color,
+    depth: Float,
+    normal: Vector,
+    width: Float = 2.0 in 0.0..,
+    pooling: Float = 0.15 in 0.0..1.0,
+    glow: Float = 0.1 in 0.0..1.0,
+    grain: Float = 0.45 in 0.0..1.0,
+    impact: Float = 0.0 in 0.0..1.0,
+    light: Color = (1.0, 0.95, 0.85, 1.0),
+    dark: Color = (0.02, 0.0, 0.01, 1.0)
+) -> Color {
+  "Ink from the passes, pigment pooled at the edges, the glow of anime frames, paper; then the impact frame"
+  // No crease: the blended materials write a normal, and no depth
+  lines = inked(image, depth, normal, 0.0, (0.01, 0.008, 0.02, 1.0), width, 0.06, 3.14159).image
+  // Where the depth pass is empty, nothing to ink: the sky, the star
+  drawn = Mix[RGBA](factor: ink_sky(depth), a: lines, b: image)
+  return drawn
+    |> edge_darkening(strength: pooling, width: 4.0)
+    |> anime_diffusion(size: 24.0, opacity: glow)
+    |> paper(strength: grain, color: (1.0, 0.97, 0.92, 1.0))
+    |> impact_frame(amount: impact, light: light, dark: dark)
+}
+
+compositor graph ink_kick() -> Color {
+  "The render, finished"
+  l = RenderLayers()
+  return finish(l.image, l.depth, l.normal)
+}
+</script></bn-view>
+    <p>
+      Key <code>impact</code> on the group <code>finish</code>: 0 at 62, 1 at 63, 0 at 66, the interpolation of the keys set to <em>Constant</em>.
+    </p>
+    <ol class="steps">
+      <li><strong>Ink from the depth.</strong> <code>inked</code> adds the horizon and the contacts to the outline. The last argument turns its creases off, and <code>ink_sky</code> keeps it off what has no depth.</li>
+      <li><strong>A print.</strong> Pigment pooled at the edges, a little glow, then the paper, over everything.</li>
+      <li><strong>Two inks.</strong> For three frames, 50 ms, the whole picture is one ink or the other, by its brightness. It is the oldest trick of the trade. One flash is an impact; a row of them can hurt photosensitive viewers.</li>
+    </ol>
+    <figure>
+      <img src="img/ink-kick-step7.png" width="1280" height="720" loading="lazy" alt="The finished frame: grain, outline, glow">
+      <figcaption>Step 7. Frame 67, finished.</figcaption>
+    </figure>
+    <figure>
+      <img src="img/ink-kick-step7-impact.png" width="1280" height="720" loading="lazy" alt="The kick in cream on a near-black plum ground">
+      <figcaption>Frame 64: the impact frame.</figcaption>
+    </figure>
+
+    <h2 id="manga">The same kick, in black and white</h2>
+    <p>
+      No new file: only values.
+    </p>
+    <table>
+      <tr><th>Where</th><th>Set</th></tr>
+      <tr><td>the character's colour</td><td>white, its blacks kept</td></tr>
+      <tr><td><code>fighter</code></td><td><code>shadow</code> <code>(0.015, 0.015, 0.02)</code>, <code>rim_gain</code> <code>0.0</code></td></tr>
+      <tr><td>the suns</td><td>the key white, <code>toon_intensity</code> <code>1.2</code>; the rim hidden in renders: it would clear the cast shadow</td></tr>
+      <tr><td>the floor</td><td>a material on the pack's <code>hatching</code>: paper white, the same ink, <code>screentone</code> on, <code>spacing</code> <code>0.008</code>, <code>depth</code> <code>0.75</code>, <code>clean</code> <code>0.6</code>, <code>aspect</code> <code>1.778</code></td></tr>
+      <tr><td>materials of step 5</td><td><code>Edge</code> red <code>(0.75, 0.0, 0.02)</code>, <code>Core</code> and <code>Focus</code> black</td></tr>
+      <tr><td><code>star</code></td><td><code>edge</code> black, <code>middle</code> the same red, <code>heart</code> white</td></tr>
+      <tr><td><code>sky</code></td><td><code>base</code> <code>(0.97, 0.97, 0.95)</code>, <code>accent</code> <code>(0.36, 0.36, 0.37)</code></td></tr>
+      <tr><td><code>finish</code></td><td><code>pooling</code> and <code>glow</code> <code>0.0</code>, <code>grain</code> <code>0.5</code>, <code>light</code> black and <code>dark</code> paper white: the impact frame is a negative</td></tr>
+    </table>
+    <figure>
+      <img src="img/ink-kick-manga.png" width="1280" height="720" loading="lazy" alt="The kick in black ink on paper, grey rays, a red and white star">
+      <figcaption>Red is kept for the trail and the star.</figcaption>
+    </figure>
+    <figure>
+      <img src="img/ink-kick-manga-impact.png" width="1280" height="720" loading="lazy" alt="White lines on black: the negative of the drawing">
+      <figcaption>The impact frame, in negative.</figcaption>
+    </figure>
+
+    <h2 id="files">Take it to Blender</h2>
+    <p>
+      The kick takes steps 3 to 7: the character, its outline, the motion, the impact, the finish. A click on a card downloads the file.
+    </p>
+    <div class="cards">
+      <bn-file><script type="text/bn">
+// @module ink_kick_step3
+// @title Ink kick, step 3: redrawn by hand
+// @author Base Node tutorials
+// @license MIT OR Apache-2.0
+// @target blender@5.3
+// @offer groups, modifier
+// @modifier rest_pose
+
+use hatching3d
+use toon
+
+geometry graph rest_pose(body: Geometry, hold: Float = 5.0 in 1.0..) -> Geometry {
+  "The rest pose of each point, and the number of the drawing: a new one every hold frames"
+  return body
+    |> StoreNamedAttribute[FLOAT_VECTOR](name: "rest", value: Position())
+    |> StoreNamedAttribute[FLOAT](name: "drawing", value: floor(SceneTime().frame / hold))
+}
+
+shader graph on_the_body() -> Vector {
+  "The rest pose sliced aslant: its depth leans the lines, so that they turn round each limb"
+  r = Attribute[GEOMETRY, attribute_name: "rest"]().vector
+  return CombineXYZ(x: r.x + r.y * 0.45, y: r.z + r.y * 0.45)
+}
+
+shader graph by_hand(wobble: Float = 0.0035 in 0.0..) -> Vector {
+  "The coordinate moved by a noise that changes at each drawing: an unsteady hand"
+  r = Attribute[GEOMETRY, attribute_name: "rest"]().vector
+  drawing = Attribute[GEOMETRY, attribute_name: "drawing"]().factor
+  n = NoiseTexture["4D"](vector: r, w: drawing * 7.3, scale: 5.0, detail: 1.0).color
+  return on_the_body() + (n - (0.5, 0.5, 0.5)) * (wobble * 4.0)
+}
+
+shader graph fighter(
+    color: Color = (0.0, 0.8, 0.6, 1.0),
+    shadow: Color = (0.03, 0.07, 0.2, 1.0),
+    spacing: Float = 0.026 in 0.0001..,
+    angle: Float = 45.0,
+    rim_gain: Float = 1.0 in 0.0..,
+    wobble: Float = 0.0035 in 0.0..
+) -> Shader {
+  "The colour hatched on the body, light by light. A light with toon_rim is not hatched: a hard edge, in its own colour"
+  p = by_hand(wobble)
+  mask = hatch_mask(light_darkness(0.25, 0.88), p, light_hatch_angle(angle), spacing, 0.5, 0.15)
+  clear = 1.0 - mask
+  setting = Attribute[LIGHT, attribute_name: "toon_rim"]()
+  rim = light_setting(setting.factor, setting.alpha, 0.0)
+  edge = light_band(light_threshold(0.12), 0.02) * rim_gain
+  tint = light_colour(1.0)
+  black = (0.0, 0.0, 0.0, 1.0)
+  lit = Mix[RGBA, MULTIPLY](
+    factor: 1.0,
+    a: tint,
+    b: CombineColor(red: clear, green: clear, blue: clear))
+  back = Mix[RGBA, MULTIPLY](
+    factor: 1.0,
+    a: tint,
+    b: CombineColor(red: edge, green: edge, blue: edge))
+  ink = Mix[RGBA, MULTIPLY](factor: 1.0, a: color, b: shadow)
+  lights = LightAccumulation(
+    diffuse_light: Mix[RGBA](factor: rim, a: lit, b: black),
+    diffuse_color: Mix[RGBA, SUBTRACT](factor: 1.0, a: color, b: ink),
+    glossy_light: Mix[RGBA](factor: rim, a: black, b: back))
+  return AddShader(a: lights, b: Emission(color: ink))
+}
+</script></bn-file>
+      <bn-file><script type="text/bn">
+// @module ink_kick_step4
+// @title Ink kick, step 4: an outline
+// @author Base Node tutorials
+// @license MIT OR Apache-2.0
+// @target blender@5.3
+// @offer groups, modifier
+// @modifier outlined
+
+use outline3d
+
+shader(material: true) graph Contour() -> (surface: Shader) {
+  "Ink on the faces turned toward the camera, nothing on the others"
+  return (surface: hull_surface((0.0, 0.0, 0.0, 1.0)))
+}
+
+geometry graph outlined(
+    body: Geometry,
+    width: Float(subtype: DISTANCE) = 0.016 in 0.0..,
+    distance: Float(subtype: DISTANCE) = 6.0 in 0.01..
+) -> Geometry {
+  "The body and its inverted hull, thinner in the hollows, as wide on screen wherever the camera goes"
+  eye = camera_position()
+  hull = hull_outline(
+    body,
+    material: Contour,
+    width: width,
+    camera: eye,
+    distance: distance,
+    crease: 0.6)
+  return JoinGeometry(body, hull)
+}
+</script></bn-file>
+      <bn-file><script type="text/bn">
+// @module ink_kick_step5
+// @title Ink kick, step 5: the trail and the focus lines
+// @author Base Node tutorials
+// @license MIT OR Apache-2.0
+// @target blender@5.3
+// @offer groups, example
+// @example trail
+
+use outline3d (camera_position)
+use speed_lines
+
+shader(material: true) graph Edge() -> (surface: Shader) {
+  "The colour of the trail"
+  return (surface: Emission(color: (0.0, 0.5, 0.75, 1.0)))
+}
+
+shader(material: true) graph Core() -> (surface: Shader) {
+  "The light at its heart"
+  return (surface: Emission(color: (0.95, 1.0, 0.95, 1.0)))
+}
+
+shader(material: true) graph Focus() -> (surface: Shader) {
+  "The focus lines"
+  return (surface: Emission(color: (0.9, 0.85, 0.75, 1.0)))
+}
+
+geometry graph strands(
+    arc: Geometry,
+    head: Float,
+    tail: Float,
+    amount: Int,
+    spread: Float(subtype: DISTANCE),
+    radius: Float(subtype: DISTANCE),
+    seed: Int,
+    material: Material
+) -> Geometry {
+  "Copies of the arc between tail and head, each shifted, started and thickened at random: thick behind the foot, thin at the end"
+  copies = DuplicateElements[SPLINE](arc, amount: amount)
+  i = copies.duplicate_index
+  off = RandomValue[FLOAT_VECTOR](min: (-1.0, -1.0, -1.0), max: (1.0, 1.0, 1.0), id: i, seed: seed)
+  start = tail + (head - tail) * RandomValue(min: 0.0, max: 0.6, id: i, seed: seed + 1)
+  thick = RandomValue(min: 0.25, max: 1.0, id: i, seed: seed + 2)
+  x = (SplineParameter().factor - start) / max(head - start, 0.001)
+  size = x * min((1.0 - x) * 12.0, 1.0)
+  // A trail that closes thins down with its length, and leaves no crumbs at the foot
+  thin = min(max((head - tail) / 0.3, 0.0), 1.0)
+  return copies.geometry
+    |> SetPosition(offset: off * (spread * thin))
+    |> SetCurveRadius(radius: max(size, 0.0) * thick * radius * thin)
+    |> DeleteGeometry[POINT](selection: x < 0.0 or x > 1.0)
+    |> speed_lines_mesh(material: material)
+}
+
+geometry graph trail(
+    path: Object,
+    head: Float = 1.0 in 0.0..1.0,
+    tail: Float = 0.0 in 0.0..1.0,
+    hold: Float = 6.0 in 1.0..
+) -> Geometry {
+  "The way of the foot, from tail to head: a wide edge, and a core in front of it"
+  arc = ObjectInfo[RELATIVE](object: path).geometry
+    |> ResampleCurve(count: 80)
+  seed = FloatToInteger[FLOOR](float: SceneTime().frame / hold)
+  front = SetPosition(arc, offset: normalize(camera_position() - Position()) * 0.12)
+  return JoinGeometry(
+    strands(arc, head, tail, 12, 0.055, 0.05, seed, Edge),
+    strands(front, head, tail, 8, 0.05, 0.02, seed, Core))
+}
+
+geometry graph focus(
+    camera: Object,
+    impact: Object,
+    inner: Float(subtype: DISTANCE) = 0.25 in 0.0..,
+    hold: Float = 3.0 in 1.0..
+) -> Geometry {
+  "Focus lines one metre in front of the camera, halfway to the point where the impact is seen"
+  eye = ObjectInfo[RELATIVE](object: camera)
+  hit = ObjectInfo[RELATIVE](object: impact).location
+  seen = RotateVector(vector: hit - eye.location, rotation: InvertRotation(rotation: eye.rotation))
+  shift = CombineXYZ(x: seen.x / -seen.z, y: seen.y / -seen.z) * 0.55
+  plane = facing_camera(camera: camera, distance: 1.0, shift: shift)
+  return focus_lines(
+      center: plane.center,
+      normal: plane.normal,
+      count: 230,
+      inner_radius: inner,
+      outer_radius: 1.1,
+      length_random: 0.45,
+      width: 0.55,
+      redraws: 60,
+      phase: fract(floor(SceneTime().frame / hold) / 20.0))
+    |> SetMaterial(material: Focus)
+}
+</script></bn-file>
+      <bn-file><script type="text/bn">
+// @module ink_kick_step6
+// @title Ink kick, step 6: the star and the sky
+// @author Base Node tutorials
+// @license MIT OR Apache-2.0
+// @target blender@5.3
+// @offer groups, example
+// @example star
+
+use hatching3d (screentone_mask)
+
+shader(material: true) graph Star() -> (surface: Shader) {
+  "The star, flat, in the colour its layer carries"
+  return (surface: Emission(color: Attribute[attribute_name: "color"]().color))
+}
+
+geometry graph layer(
+    size: Float(subtype: DISTANCE),
+    color: Color,
+    depth: Float(subtype: DISTANCE),
+    points: Int,
+    seed: Int
+) -> Geometry {
+  "One ragged star: a long point, a short one, none quite where it should be"
+  i = Index()
+  long = fract(i * 0.5) < 0.25
+  far = RandomValue(min: 0.55, max: 1.0, seed: seed)
+  near = RandomValue(min: 0.22, max: 0.36, seed: seed + 1)
+  a = (i + RandomValue(min: -0.3, max: 0.3, seed: seed + 2)) * 3.1415927 / points
+  return MeshCircle[NGON](vertices: points * 2, radius: 1.0)
+    |> SetPosition(
+      position: CombineXYZ(x: cos(a), y: sin(a)) * ((long ? far : near) * size)
+        + CombineXYZ(z: depth))
+    |> StoreNamedAttribute[FLOAT_COLOR](name: "color", value: color)
+}
+
+geometry graph star(
+    camera: Object,
+    impact: Object,
+    size: Float(subtype: DISTANCE) = 0.6 in 0.0..,
+    edge: Color = (0.02, 0.0, 0.02, 1.0),
+    middle: Color = (1.0, 0.28, 0.03, 1.0),
+    heart: Color = (1.0, 0.95, 0.7, 1.0),
+    hold: Float = 3.0 in 1.0..
+) -> Geometry {
+  "The impact, half a metre behind the foot as the camera sees it, drawn again every hold frames"
+  eye = ObjectInfo[RELATIVE](object: camera)
+  hit = ObjectInfo[RELATIVE](object: impact).location
+  seed = FloatToInteger[FLOOR](float: SceneTime().frame / hold) * 5
+  return JoinGeometry(
+      layer(size * 1.12, edge, 0.0, 13, seed),
+      layer(size, middle, 0.03, 13, seed),
+      layer(size * 0.62, heart, 0.06, 13, seed))
+    |> TransformGeometry(
+      translation: hit + normalize(hit - eye.location) * 0.5,
+      rotation: eye.rotation)
+    |> SetMaterial(material: Star)
+}
+
+shader(material: true) graph Sky() -> (surface: Shader) {
+  "A halo of screentone round the point of interest, that bursts into rays"
+  q = Attribute[attribute_name: "sky"]().vector
+  burst = Attribute[attribute_name: "burst"]().factor
+  drawing = Attribute[attribute_name: "drawing"]().factor
+  r = length(q)
+  halo = min(max(1.0 - r * 1.0, 0.0), 1.0) * 0.62
+  dots = screentone_mask(halo, q, 45.0, 0.016, 0.12)
+  way = q / max(r, 0.001)
+  n = NoiseTexture["4D"](
+    vector: way,
+    w: drawing * 3.1,
+    scale: 9.0,
+    detail: 2.0,
+    roughness: 0.7).factor
+  rays = MapRange(value: n + r * 0.08, from_min: 0.52, from_max: 0.535) * burst
+  return (
+    surface: Emission(
+      color: Mix[RGBA](
+        factor: max(dots, rays),
+        a: Attribute[attribute_name: "base"]().color,
+        b: Attribute[attribute_name: "accent"]().color)))
+}
+
+geometry graph sky(
+    camera: Object,
+    impact: Object,
+    burst: Float = 0.0 in 0.0..1.0,
+    distance: Float(subtype: DISTANCE) = 60.0 in 0.1..,
+    base: Color = (0.045, 0.012, 0.03, 1.0),
+    accent: Color = (0.36, 0.035, 0.05, 1.0),
+    hold: Float = 3.0 in 1.0..
+) -> Geometry {
+  "A sheet far behind the scene, facing the camera, its coordinates centred where the impact is seen: 1 is the height of the frame"
+  eye = ObjectInfo[RELATIVE](object: camera)
+  hit = ObjectInfo[RELATIVE](object: impact).location
+  seen = RotateVector(vector: hit - eye.location, rotation: InvertRotation(rotation: eye.rotation))
+  lens = CameraInfo(camera: camera)
+  // The height of a 16:9 frame, one metre ahead
+  high = lens.sensor.x / lens.focal_length * 0.5625
+  center = CombineXYZ(x: seen.x / -seen.z, y: seen.y / -seen.z)
+  size = distance * high * 6.0
+  return Grid(size_x: size, size_y: size, vertices_x: 2, vertices_y: 2).mesh
+    |> StoreNamedAttribute[FLOAT_VECTOR](
+      name: "sky",
+      value: (Position() / distance - center) / high)
+    |> StoreNamedAttribute[FLOAT](name: "burst", value: burst)
+    |> StoreNamedAttribute[FLOAT](name: "drawing", value: floor(SceneTime().frame / hold))
+    |> StoreNamedAttribute[FLOAT_COLOR](name: "base", value: base)
+    |> StoreNamedAttribute[FLOAT_COLOR](name: "accent", value: accent)
+    |> SetPosition(offset: (0.0, 0.0, -1.0) * distance)
+    |> TransformGeometry(translation: eye.location, rotation: eye.rotation)
+    |> SetMaterial(material: Sky)
+}
+</script></bn-file>
+      <bn-file><script type="text/bn">
+// @module ink_kick_step7
+// @title Ink kick, step 7: ink, paper and the impact frame
+// @author Base Node tutorials
+// @license MIT OR Apache-2.0
+// @target blender
+// @offer groups
+
+use inklines
+use paint_finish
+
+compositor graph impact_frame(
+    image: Color,
+    amount: Float = 0.0 in 0.0..1.0,
+    light: Color = (1.0, 0.95, 0.85, 1.0),
+    dark: Color = (0.02, 0.0, 0.01, 1.0),
+    threshold: Float = 0.2
+) -> Color {
+  "The whole picture in two inks: light above the threshold, dark under it"
+  c = SeparateColor(image)
+  l = c.red * 0.25 + c.green * 0.6 + c.blue * 0.15
+  two = Mix[RGBA](
+    factor: MapRange(value: l, from_min: threshold, from_max: threshold + 0.03),
+    a: dark,
+    b: light)
+  return Mix[RGBA](factor: amount, a: image, b: two)
+}
+
+compositor graph finish(
+    image: Color,
+    depth: Float,
+    normal: Vector,
+    width: Float = 2.0 in 0.0..,
+    pooling: Float = 0.15 in 0.0..1.0,
+    glow: Float = 0.1 in 0.0..1.0,
+    grain: Float = 0.45 in 0.0..1.0,
+    impact: Float = 0.0 in 0.0..1.0,
+    light: Color = (1.0, 0.95, 0.85, 1.0),
+    dark: Color = (0.02, 0.0, 0.01, 1.0)
+) -> Color {
+  "Ink from the passes, pigment pooled at the edges, the glow of anime frames, paper; then the impact frame"
+  // No crease: the blended materials write a normal, and no depth
+  lines = inked(image, depth, normal, 0.0, (0.01, 0.008, 0.02, 1.0), width, 0.06, 3.14159).image
+  // Where the depth pass is empty, nothing to ink: the sky, the star
+  drawn = Mix[RGBA](factor: ink_sky(depth), a: lines, b: image)
+  return drawn
+    |> edge_darkening(strength: pooling, width: 4.0)
+    |> anime_diffusion(size: 24.0, opacity: glow)
+    |> paper(strength: grain, color: (1.0, 0.97, 0.92, 1.0))
+    |> impact_frame(amount: impact, light: light, dark: dark)
+}
+
+compositor graph ink_kick() -> Color {
+  "The render, finished"
+  l = RenderLayers()
+  return finish(l.image, l.depth, l.normal)
+}
+</script></bn-file>
+    </div>
+    <p>The steps before them:</p>
+    <div class="cards">
+      <bn-file><script type="text/bn">
+// @module ink_kick_step1
+// @title Ink kick, step 1: the shadow becomes ink
+// @author Base Node tutorials
+// @license MIT OR Apache-2.0
+// @target blender@5.3
+// @offer groups
+
+use hatching3d
+
+shader graph fighter(
+    color: Color = (0.0, 0.8, 0.6, 1.0),
+    shadow: Color = (0.03, 0.07, 0.2, 1.0),
+    spacing: Float = 0.012 in 0.0001..,
+    angle: Float = 45.0
+) -> Shader {
+  "The colour hatched: lines of color times shadow, thicker as the light leaves, then crossed"
+  ink = Mix[RGBA, MULTIPLY](factor: 1.0, a: color, b: shadow)
+  return hatching(
+    paper: color,
+    ink: ink,
+    spacing: spacing,
+    angle: angle,
+    cross_at: 0.5,
+    depth: 0.88,
+    clean: 0.25,
+    aspect: 1.333,
+    softness: 0.15)
+}
+</script></bn-file>
+      <bn-file><script type="text/bn">
+// @module ink_kick_step2
+// @title Ink kick, step 2: lines that stick to the body
+// @author Base Node tutorials
+// @license MIT OR Apache-2.0
+// @target blender@5.3
+// @offer groups, modifier
+// @modifier rest_pose
+
+use hatching3d
+use toon
+
+geometry graph rest_pose(body: Geometry) -> Geometry {
+  "Where each point stands in the rest pose, stored before the armature moves it"
+  return StoreNamedAttribute[FLOAT_VECTOR](body, name: "rest", value: Position())
+}
+
+shader graph on_the_body() -> Vector {
+  "The rest pose sliced aslant: its depth leans the lines, so that they turn round each limb"
+  r = Attribute[GEOMETRY, attribute_name: "rest"]().vector
+  return CombineXYZ(x: r.x + r.y * 0.45, y: r.z + r.y * 0.45)
+}
+
+shader graph fighter(
+    color: Color = (0.0, 0.8, 0.6, 1.0),
+    shadow: Color = (0.03, 0.07, 0.2, 1.0),
+    spacing: Float = 0.026 in 0.0001..,
+    angle: Float = 45.0,
+    rim_gain: Float = 1.0 in 0.0..
+) -> Shader {
+  "The colour hatched on the body, light by light. A light with toon_rim is not hatched: a hard edge, in its own colour"
+  p = on_the_body()
+  mask = hatch_mask(light_darkness(0.25, 0.88), p, light_hatch_angle(angle), spacing, 0.5, 0.15)
+  clear = 1.0 - mask
+  setting = Attribute[LIGHT, attribute_name: "toon_rim"]()
+  rim = light_setting(setting.factor, setting.alpha, 0.0)
+  edge = light_band(light_threshold(0.12), 0.02) * rim_gain
+  tint = light_colour(1.0)
+  black = (0.0, 0.0, 0.0, 1.0)
+  lit = Mix[RGBA, MULTIPLY](
+    factor: 1.0,
+    a: tint,
+    b: CombineColor(red: clear, green: clear, blue: clear))
+  back = Mix[RGBA, MULTIPLY](
+    factor: 1.0,
+    a: tint,
+    b: CombineColor(red: edge, green: edge, blue: edge))
+  ink = Mix[RGBA, MULTIPLY](factor: 1.0, a: color, b: shadow)
+  lights = LightAccumulation(
+    diffuse_light: Mix[RGBA](factor: rim, a: lit, b: black),
+    diffuse_color: Mix[RGBA, SUBTRACT](factor: 1.0, a: color, b: ink),
+    glossy_light: Mix[RGBA](factor: rim, a: black, b: back))
+  return AddShader(a: lights, b: Emission(color: ink))
+}
+</script></bn-file>
+    </div>
+</div>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <span>© 2026 Ludopant Creative Studio</span>
+    <span><a href="../../legal-notice.html">Legal notice</a> · <a href="https://github.com/marcgardent">GitHub</a></span>
+    <p class="tm">Blender is a trademark of the Blender Foundation. The other products named on this page are trademarks of their owners, named here for comparison only; Ludopant is not affiliated with them.</p>
+  </div>
+</footer>
+
+</body>
+</html>
