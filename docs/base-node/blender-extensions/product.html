@@ -1,5 +1,5 @@
 <!-- Description of the Blender Extensions listing of Base Node, as HTML. The site takes Markdown:
-     the text to paste is base-node-for-blender/listing.md in github.com/marcgardent/base-node-language. -->
+     the text to paste is addon/listing.md in github.com/marcgardent/base-node-for-blender. -->
 <p><img src="https://ludopant.com/base-node/img/cover.webp" alt="Base Node: .bn text on the left, the same tree as Blender nodes on the right, Alt+Z between them" width="1920"></p>
 <p>Base Node writes Geometry Nodes, Shader and Compositor node trees as text, and builds the text back into nodes. A tree becomes a <code>.bn</code> file of small functions. You can edit nodes as code, review them in diffs and share them as plain text.</p>
 
@@ -25,7 +25,7 @@
 <h2>Modules and standard library</h2>
 <ul>
   <li><code>use math</code> reuses the graphs of another <code>.bn</code> file as node groups.</li>
-  <li>Eleven modules are bundled: <code>math</code> (shaping curves, waves, vectors, noise), <code>sdf2d</code> (2D signed distance fields), <code>curves2d</code> (resampling, curvature, path operations), <code>patterns2d</code> (tilings, grids, radial arrays), <code>planar2d</code> (planar maps: intersections, faces, region boundaries), <code>fillet2d</code> (fillets, chamfers and bevels of 2D corners), and for the compositor <code>mask2d</code> (masks from signed distance fields), <code>merge</code> (over, under, in, out, atop, screen, multiply), <code>grade</code> (grade, color correct, saturation, hue shift, soft clip, log to lin), <code>stmap</code> (STMap remapping) and <code>qc</code> (test patterns and image checks: false color, clipping, NaN, zebra, difference).</li>
+  <li>Twelve modules are bundled: <code>math</code> (shaping curves, waves, vectors, noise), <code>sdf2d</code> (2D signed distance fields), <code>curves2d</code> (resampling, curvature, path operations), <code>patterns2d</code> (tilings, grids, radial arrays), <code>planar2d</code> (planar maps: intersections, faces, region boundaries), <code>fillet2d</code> (fillets, chamfers and bevels of 2D corners), <code>toon</code> (EEVEE toon shading light by light, Blender 5.3), and for the compositor <code>mask2d</code> (masks from signed distance fields), <code>merge</code> (over, under, in, out, atop, screen, multiply), <code>grade</code> (grade, color correct, saturation, hue shift, soft clip, log to lin), <code>stmap</code> (STMap remapping) and <code>qc</code> (test patterns and image checks: false color, clipping, NaN, zebra, difference).</li>
   <li>A <code>use</code> looks in the texts of the .blend, next to the imported file, in a <em>Module Folder</em> you choose, then in the bundled library.</li>
 </ul>
 
@@ -45,7 +45,8 @@
 
 <h2>Links</h2>
 <ul>
-  <li>Language reference, tutorials and examples: <a href="https://basenode.ludopant.com/">basenode.ludopant.com</a></li>
-  <li>Source and issues: <a href="https://github.com/marcgardent/base-node-language">github.com/marcgardent/base-node-language</a></li>
+  <li>Reference, tutorials and examples: <a href="https://blender.basenode.ludopant.com/">blender.basenode.ludopant.com</a></li>
+  <li>The language: <a href="https://basenode.ludopant.com/">basenode.ludopant.com</a></li>
+  <li>Source and issues: <a href="https://github.com/marcgardent/base-node-for-blender">github.com/marcgardent/base-node-for-blender</a></li>
 </ul>
   
