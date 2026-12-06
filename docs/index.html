@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ludopant — Blender add-ons</title>
-<meta name="description" content="Ludopant publishes add-ons for Blender: openclare PRO, Hierarchical Group Outliner, Base Node and BaseNode Packs.">
+<meta name="description" content="Ludopant publishes add-ons for Blender: Base Node, Hierarchical Group Outliner, openclare, BaseNode Packs and openclare PRO.">
 <link rel="icon" href="logo/ludopant.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="en" href="https://ludopant.com/">
 <link rel="alternate" hreflang="fr" href="https://ludopant.com/fr/">
@@ -36,22 +36,24 @@
   <section class="products" id="products">
     <div class="wrap">
 
-      <article class="product" id="openclare-pro">
-        <div>
-          <span class="status">In development</span>
-          <h2>openclare PRO</h2>
-          <p class="tagline">From the sculpt to an engine-ready asset, with openclare's retopology at its core.</p>
-          <ul>
-            <li>Automatic quad retopology by the open-source openclare engine</li>
-            <li>Bridge to Multires: the sculpt's detail projected back onto its levels</li>
-            <li>UVs, bakes (height, normal, AO), export and LODs for game engines</li>
-            <li>Batch processing, headless runs, studio licence and support</li>
-          </ul>
-          <p class="meta">Blender 4.2 and later · Linux, Windows, macOS · The <a href="https://marcgardent.github.io/openclare/">Community edition</a> stays free.</p>
-          <p class="tickets"><a class="btn" href="https://github.com/marcgardent/ludopant.website/issues/new?template=openclare-pro.yml">Report an issue</a> <a href="https://github.com/marcgardent/ludopant.website/issues?q=is%3Aissue+label%3Aopenclare-pro">All tickets</a></p>
-        </div>
+      <article class="product featured" id="base-node">
         <div class="visual">
-          <img src="assets/img/openclare-gallery.webp" alt="openclare, QuadriFlow and AutoRemesher compared on several models" loading="lazy">
+          <a href="base-node/"><img src="base-node/img/cover.webp" alt="Base Node: .bn text on the left, the same tree as Blender nodes on the right, Alt+Z between them" width="1920" height="1080" loading="lazy"></a>
+        </div>
+        <div>
+          <span class="status ready">Free and open source</span>
+          <h2>Base Node</h2>
+          <p class="tagline">Blender node trees written as text, and text built back into nodes.</p>
+          <p class="meta">Blender 4.5 LTS and later · Node Editor, Alt+Z · GPL 3.0 or later.</p>
+          <p class="tickets"><a class="btn" href="base-node/" hreflang="en">Product page</a> <a class="btn" href="https://blender.basenode.ludopant.com/">Documentation</a> <a href="https://github.com/marcgardent/base-node-for-blender/issues">Issues</a></p>
+        </div>
+        <div class="side">
+          <ul>
+            <li>Geometry Nodes, Shader and Compositor trees as <code>.bn</code> text, in the same area</li>
+            <li>Suggestions, errors as you type, formatting, comments kept in the tree</li>
+            <li>Copy and paste trees as text, import and drag and drop of <code>.bn</code> files</li>
+            <li>A standard library of twelve modules: 2D SDF, curves, patterns, toon shading, compositing</li>
+          </ul>
         </div>
       </article>
 
@@ -76,24 +78,22 @@
         </div>
       </article>
 
-      <article class="product featured" id="base-node">
-        <div class="visual">
-          <a href="base-node/"><img src="base-node/img/cover.webp" alt="Base Node: .bn text on the left, the same tree as Blender nodes on the right, Alt+Z between them" width="1920" height="1080" loading="lazy"></a>
-        </div>
+      <article class="product" id="openclare">
         <div>
           <span class="status ready">Free and open source</span>
-          <h2>Base Node</h2>
-          <p class="tagline">Blender node trees written as text, and text built back into nodes.</p>
-          <p class="meta">Blender 4.5 LTS and later · Node Editor, Alt+Z · GPL 3.0 or later.</p>
-          <p class="tickets"><a class="btn" href="base-node/" hreflang="en">Product page</a> <a class="btn" href="https://blender.basenode.ludopant.com/">Documentation</a> <a href="https://github.com/marcgardent/base-node-for-blender/issues">Issues</a></p>
-        </div>
-        <div class="side">
+          <h2>openclare</h2>
+          <p class="tagline">Clean quad retopology in one click, in Blender.</p>
           <ul>
-            <li>Geometry Nodes, Shader and Compositor trees as <code>.bn</code> text, in the same area</li>
-            <li>Suggestions, errors as you type, formatting, comments kept in the tree</li>
-            <li>Copy and paste trees as text, import and drag and drop of <code>.bn</code> files</li>
-            <li>A standard library of twelve modules: 2D SDF, curves, patterns, toon shading, compositing</li>
+            <li>Quads that follow the shape, with edge loops that close round it</li>
+            <li>Fingers and thin parts kept, crisp edges on mechanical parts</li>
+            <li>Detail where it matters, UV seams found again after each remesh</li>
+            <li>Measured in public on a bench of 33 models, against QuadriFlow and AutoRemesher</li>
           </ul>
+          <p class="meta">Blender 4.2 and later · Linux, Windows, macOS · GPL 3.0 or later.</p>
+          <p class="tickets"><a class="btn" href="https://marcgardent.github.io/openclare/">Product page</a> <a class="btn" href="https://marcgardent.github.io/openclare/get.html">Download</a> <a href="https://github.com/marcgardent/openclare/issues">Issues</a></p>
+        </div>
+        <div class="visual">
+          <a href="https://marcgardent.github.io/openclare/"><img src="assets/img/openclare-fingers.webp" alt="The right hand of a human body at 3,000 quads: the source, openclare with five fingers, Instant Meshes with a mitten" loading="lazy"></a>
         </div>
       </article>
 
@@ -113,6 +113,25 @@
         </div>
         <div class="visual">
           <a href="basenode-packs/"><img src="assets/img/basenode-diorama.webp" alt="Animated diorama generated by a Base Node graph" loading="lazy"></a>
+        </div>
+      </article>
+
+      <article class="product" id="openclare-pro">
+        <div>
+          <span class="status">In development</span>
+          <h2>openclare PRO</h2>
+          <p class="tagline">From the sculpt to an engine-ready asset, with openclare's retopology at its core.</p>
+          <ul>
+            <li>Automatic quad retopology by the open-source openclare engine</li>
+            <li>Bridge to Multires: the sculpt's detail projected back onto its levels</li>
+            <li>UVs, bakes (height, normal, AO), export and LODs for game engines</li>
+            <li>Batch processing, headless runs, studio licence and support</li>
+          </ul>
+          <p class="meta">Blender 4.2 and later · Linux, Windows, macOS · <a href="#openclare">openclare</a> stays free.</p>
+          <p class="tickets"><a class="btn" href="https://github.com/marcgardent/ludopant.website/issues/new?template=openclare-pro.yml">Report an issue</a> <a href="https://github.com/marcgardent/ludopant.website/issues?q=is%3Aissue+label%3Aopenclare-pro">All tickets</a></p>
+        </div>
+        <div class="visual">
+          <img src="assets/img/openclare-gallery.webp" alt="openclare, QuadriFlow and AutoRemesher compared on several models" loading="lazy">
         </div>
       </article>
 
