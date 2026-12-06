@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ludopant — Add-ons Blender</title>
-<meta name="description" content="Ludopant édite des add-ons pour Blender : openclare PRO, Hierarchical Group Outliner, Base Node et BaseNode Packs.">
+<meta name="description" content="Ludopant édite des add-ons pour Blender : Base Node, Hierarchical Group Outliner, openclare, BaseNode Packs et openclare PRO.">
 <link rel="icon" href="../logo/ludopant.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="en" href="https://ludopant.com/">
 <link rel="alternate" hreflang="fr" href="https://ludopant.com/fr/">
@@ -36,22 +36,24 @@
   <section class="products" id="produits">
     <div class="wrap">
 
-      <article class="product" id="openclare-pro">
-        <div>
-          <span class="status">En construction</span>
-          <h2>openclare PRO</h2>
-          <p class="tagline">Du sculpt à l'asset prêt pour le moteur, avec la retopologie d'openclare au cœur.</p>
-          <ul>
-            <li>Retopologie quad automatique par le moteur open source openclare</li>
-            <li>Pont vers Multires : le détail du sculpt reprojeté sur les niveaux</li>
-            <li>UV, bakes (hauteur, normales, AO), export et LOD pour les moteurs de jeu</li>
-            <li>Traitement par lots, exécution sans interface, licence et support studio</li>
-          </ul>
-          <p class="meta">Blender 4.2 et plus · Linux, Windows, macOS · La <a href="https://marcgardent.github.io/openclare/fr/">version Community</a> reste gratuite.</p>
-          <p class="tickets"><a class="btn" href="https://github.com/marcgardent/ludopant.website/issues/new?template=openclare-pro.yml">Ouvrir un ticket</a> <a href="https://github.com/marcgardent/ludopant.website/issues?q=is%3Aissue+label%3Aopenclare-pro">Tous les tickets</a></p>
-        </div>
+      <article class="product featured" id="base-node">
         <div class="visual">
-          <img src="../assets/img/openclare-gallery.webp" alt="Comparaison d'openclare, QuadriFlow et AutoRemesher sur plusieurs modèles" loading="lazy">
+          <a href="../base-node/"><img src="../base-node/img/cover.webp" alt="Base Node : le texte .bn à gauche, le même arbre en nœuds Blender à droite, Alt+Z entre les deux" width="1920" height="1080" loading="lazy"></a>
+        </div>
+        <div>
+          <span class="status ready">Gratuit et open source</span>
+          <h2>Base Node</h2>
+          <p class="tagline">Les arbres de nœuds de Blender écrits en texte, et le texte reconstruit en nœuds.</p>
+          <p class="meta">Blender 4.5 LTS et plus · Éditeur de nœuds, Alt+Z · GPL 3.0 ou plus.</p>
+          <p class="tickets"><a class="btn" href="../base-node/" hreflang="en">Page produit (en anglais)</a> <a class="btn" href="https://blender.basenode.ludopant.com/" hreflang="en">Documentation (en anglais)</a> <a href="https://github.com/marcgardent/base-node-for-blender/issues">Tickets</a></p>
+        </div>
+        <div class="side">
+          <ul>
+            <li>Arbres Geometry Nodes, Shader et Compositor en texte <code>.bn</code>, dans la même zone</li>
+            <li>Suggestions, erreurs pendant la frappe, mise en forme, commentaires gardés dans l'arbre</li>
+            <li>Copier-coller d'arbres en texte, import et glisser-déposer de fichiers <code>.bn</code></li>
+            <li>Une bibliothèque standard de douze modules : SDF 2D, courbes, motifs, rendu toon, compositing</li>
+          </ul>
         </div>
       </article>
 
@@ -76,24 +78,22 @@
         </div>
       </article>
 
-      <article class="product featured" id="base-node">
-        <div class="visual">
-          <a href="../base-node/"><img src="../base-node/img/cover.webp" alt="Base Node : le texte .bn à gauche, le même arbre en nœuds Blender à droite, Alt+Z entre les deux" width="1920" height="1080" loading="lazy"></a>
-        </div>
+      <article class="product" id="openclare">
         <div>
           <span class="status ready">Gratuit et open source</span>
-          <h2>Base Node</h2>
-          <p class="tagline">Les arbres de nœuds de Blender écrits en texte, et le texte reconstruit en nœuds.</p>
-          <p class="meta">Blender 4.5 LTS et plus · Éditeur de nœuds, Alt+Z · GPL 3.0 ou plus.</p>
-          <p class="tickets"><a class="btn" href="../base-node/" hreflang="en">Page produit (en anglais)</a> <a class="btn" href="https://blender.basenode.ludopant.com/" hreflang="en">Documentation (en anglais)</a> <a href="https://github.com/marcgardent/base-node-for-blender/issues">Tickets</a></p>
-        </div>
-        <div class="side">
+          <h2>openclare</h2>
+          <p class="tagline">Une retopologie propre en quads, en un clic, dans Blender.</p>
           <ul>
-            <li>Arbres Geometry Nodes, Shader et Compositor en texte <code>.bn</code>, dans la même zone</li>
-            <li>Suggestions, erreurs pendant la frappe, mise en forme, commentaires gardés dans l'arbre</li>
-            <li>Copier-coller d'arbres en texte, import et glisser-déposer de fichiers <code>.bn</code></li>
-            <li>Une bibliothèque standard de douze modules : SDF 2D, courbes, motifs, rendu toon, compositing</li>
+            <li>Des quads qui suivent la forme, et des boucles d'arêtes qui se referment autour</li>
+            <li>Les doigts et les parties fines gardés, des arêtes nettes sur les pièces mécaniques</li>
+            <li>Du détail là où il compte, les coutures UV retrouvées à chaque remaillage</li>
+            <li>Mesuré en public sur un banc de 33 modèles, face à QuadriFlow et AutoRemesher</li>
           </ul>
+          <p class="meta">Blender 4.2 et plus · Linux, Windows, macOS · GPL 3.0 ou plus.</p>
+          <p class="tickets"><a class="btn" href="https://marcgardent.github.io/openclare/fr/">Page produit</a> <a class="btn" href="https://marcgardent.github.io/openclare/fr/get.html">Télécharger</a> <a href="https://github.com/marcgardent/openclare/issues">Tickets</a></p>
+        </div>
+        <div class="visual">
+          <a href="https://marcgardent.github.io/openclare/fr/"><img src="../assets/img/openclare-fingers.webp" alt="La main droite d'un corps humain à 3 000 quads : la source, openclare avec cinq doigts, Instant Meshes avec une moufle" loading="lazy"></a>
         </div>
       </article>
 
@@ -113,6 +113,25 @@
         </div>
         <div class="visual">
           <a href="../basenode-packs/"><img src="../assets/img/basenode-diorama.webp" alt="Diorama animé généré par un graphe de nodes Base Node" loading="lazy"></a>
+        </div>
+      </article>
+
+      <article class="product" id="openclare-pro">
+        <div>
+          <span class="status">En construction</span>
+          <h2>openclare PRO</h2>
+          <p class="tagline">Du sculpt à l'asset prêt pour le moteur, avec la retopologie d'openclare au cœur.</p>
+          <ul>
+            <li>Retopologie quad automatique par le moteur open source openclare</li>
+            <li>Pont vers Multires : le détail du sculpt reprojeté sur les niveaux</li>
+            <li>UV, bakes (hauteur, normales, AO), export et LOD pour les moteurs de jeu</li>
+            <li>Traitement par lots, exécution sans interface, licence et support studio</li>
+          </ul>
+          <p class="meta">Blender 4.2 et plus · Linux, Windows, macOS · <a href="#openclare">openclare</a> reste gratuit.</p>
+          <p class="tickets"><a class="btn" href="https://github.com/marcgardent/ludopant.website/issues/new?template=openclare-pro.yml">Ouvrir un ticket</a> <a href="https://github.com/marcgardent/ludopant.website/issues?q=is%3Aissue+label%3Aopenclare-pro">Tous les tickets</a></p>
+        </div>
+        <div class="visual">
+          <img src="../assets/img/openclare-gallery.webp" alt="Comparaison d'openclare, QuadriFlow et AutoRemesher sur plusieurs modèles" loading="lazy">
         </div>
       </article>
 
