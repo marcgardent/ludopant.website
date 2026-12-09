@@ -121,4 +121,5 @@ nav a.lang { border: 1px solid var(--line); border-radius: 6px; padding: 3px 8px
 .founder img { width: 160px; height: 160px; border-radius: 50%; object-fit: cover; display: block; margin: 0 auto 12px; border: 1px solid var(--line); }
 .founder figcaption { font-size: 14px; color: var(--muted); }
 .founder strong { display: block; color: var(--text); font-size: 16px; }
+.founder .profiles { display: block; margin-top: 6px; }
 @media (max-width: 760px) { .about-grid { grid-template-columns: 1fr; gap: 20px; } .founder { text-align: left; display: flex; align-items: center; gap: 16px; } .founder img { width: 88px; height: 88px; margin: 0; } }
